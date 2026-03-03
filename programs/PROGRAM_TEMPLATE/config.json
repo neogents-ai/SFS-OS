@@ -1,0 +1,16 @@
+{
+  "id": "program-name",
+  "label": "Program Display Name",
+  "mode": "personal",
+  "active": false,
+  "data_types": ["csv", "txt"],
+  "output_section": "Section Title in Brief",
+  "system_prompt": "programs/program-name/system.txt",
+  "user_prompt": "programs/program-name/user.txt",
+  "checkpoints": [
+    "Checkpoint 1 — first milestone (e.g. dispute sent)",
+    "Checkpoint 2 — mid-point milestone (e.g. score +20)",
+    "Checkpoint 3 — completion milestone (e.g. 700+ score)"
+  ],
+  "notes": "What this program is for. Plain English."
+}

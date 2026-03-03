@@ -1,0 +1,10 @@
+Here is my data for this week:
+
+{data}
+
+Based on this data, give me:
+1. The 3 most important findings for [PROGRAM NAME] right now.
+2. One specific action I can take before next Sunday.
+3. Which checkpoint I am on.
+
+Be direct. Short sentences. No motivation speeches.

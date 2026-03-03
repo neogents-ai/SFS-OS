@@ -1,0 +1,6 @@
+Client: {config_block}
+
+Calendar and task data:
+{data_block}
+
+Analyze the above and return the time leaks JSON.

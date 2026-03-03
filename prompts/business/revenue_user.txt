@@ -1,0 +1,6 @@
+Client: {config_block}
+
+Business data files:
+{data_block}
+
+Analyze the above data and return the revenue signals JSON.

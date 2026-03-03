@@ -1,0 +1,6 @@
+Client: {config_block}
+
+Goals, CRM notes, and growth context:
+{data_block}
+
+Identify the one growth move per category and return the growth JSON.

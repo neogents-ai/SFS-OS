@@ -1,0 +1,7 @@
+Client config (includes family members):
+{config_block}
+
+Family context data (if present):
+{data_block}
+
+Identify one next step per generation and return the family JSON.

@@ -1,0 +1,7 @@
+Client config and current milestone state:
+{config_block}
+
+Additional business data (if any):
+{data_block}
+
+Assess current milestone progress and return the milestone JSON.

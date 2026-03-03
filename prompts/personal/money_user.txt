@@ -1,0 +1,6 @@
+Client: {config_block}
+
+Bank and financial data:
+{data_block}
+
+Analyze the above data and return the money leaks JSON.

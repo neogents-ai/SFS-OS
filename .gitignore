@@ -1,0 +1,14 @@
+.env
+data/
+briefs/
+logs/
+memory/chet-memory.md
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+.DS_Store
+*.csv
+*.pdf
+infra/install_n8n.sh

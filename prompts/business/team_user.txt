@@ -1,0 +1,7 @@
+Team roster and config:
+{config_block}
+
+Project status notes (if any):
+{data_block}
+
+Review the team and return the team status JSON.

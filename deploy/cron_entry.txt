@@ -1,0 +1,30 @@
+# SFS-OS Cron Schedule — NEO Gents Consultancy
+# Install: run `crontab -e` and paste the active line(s) below.
+# All times are UTC. Oracle Always-Free VPS runs UTC.
+#
+# Pacific Standard Time  = UTC-8
+# Pacific Daylight Time  = UTC-7 (March–November)
+
+# ---- COMBINED: both business dashboard + personal brief ----
+# Runs Sunday 8pm Pacific Standard (UTC-8) = Monday 04:00 UTC
+0 4 * * 1 cd /home/ubuntu/sfs-os && .venv/bin/python seed.py >> logs/cron.log 2>&1
+
+# Daylight saving version (March–November, UTC-7):
+# 0 3 * * 1 cd /home/ubuntu/sfs-os && .venv/bin/python seed.py >> logs/cron.log 2>&1
+
+
+# ---- SPLIT: business dashboard only (Monday 8am Pacific) ----
+# 0 16 * * 1 cd /home/ubuntu/sfs-os && .venv/bin/python seed.py --mode business >> logs/cron_business.log 2>&1
+# Daylight: 0 15 * * 1
+
+# ---- SPLIT: personal brief only (Sunday 8pm Pacific) ----
+# 0 4 * * 1 cd /home/ubuntu/sfs-os && .venv/bin/python seed.py --mode personal >> logs/cron_personal.log 2>&1
+# Daylight: 0 3 * * 1
+
+
+# ---- SETUP NOTE ----
+# Create logs directory if it doesn't exist:
+#   mkdir -p /home/ubuntu/sfs-os/logs
+#
+# To check logs after a run:
+#   tail -50 /home/ubuntu/sfs-os/logs/cron.log

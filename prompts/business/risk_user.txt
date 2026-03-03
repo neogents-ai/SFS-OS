@@ -1,0 +1,7 @@
+Client config:
+{config_block}
+
+All available business data this week:
+{data_block}
+
+Identify the single most important risk or blind spot and return the risk JSON.

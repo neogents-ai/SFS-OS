@@ -1,0 +1,93 @@
+{
+  "_comment": "NEO Gents SFS-OS config. Edit this file — no code changes needed. No secrets here.",
+
+  "client": {
+    "name": "Darion Jefferson",
+    "nickname": "Coach Berry",
+    "role": "Founder and CEO",
+    "business": "NEO Gents Consultancy",
+    "city": "Oakland, CA",
+    "mission": "We install AI systems that stop time and money leaks for the people Silicon Valley overlooks."
+  },
+
+  "milestone": {
+    "current_level": 1,
+    "current_level_name": "Founder Mode",
+    "milestone_progress_pct": 0,
+    "next_unlock": "First paid client at $999+",
+    "next_csuite_hire": "Revenue Team Lead (unlocks at Level 2)"
+  },
+
+  "team": {
+    "members": [
+      {
+        "id": "chet",
+        "name": "Chet",
+        "role": "COO / Chief of Staff",
+        "team": "Executive",
+        "status": "active",
+        "reports_to": "coach_berry"
+      },
+      {
+        "id": "zeek_receptionist",
+        "name": "Zeek",
+        "role": "Receptionist",
+        "team": "Revenue",
+        "status": "active",
+        "reports_to": "revenue_team_lead"
+      },
+      {
+        "id": "zeek_sdr",
+        "name": "Zeek SDR",
+        "role": "Sales Development Rep",
+        "team": "Revenue",
+        "status": "active",
+        "reports_to": "revenue_team_lead"
+      }
+    ]
+  },
+
+  "family": {
+    "members": [
+      {"name": "Darion", "generation": "self"},
+      {"name": "FILL_IN_CHILD_NAME", "generation": "child"},
+      {"name": "FILL_IN_MOTHER_NAME", "generation": "parent"}
+    ]
+  },
+
+  "business": {
+    "active_offers": [
+      "$999 AI Agent Build",
+      "$399 Student Sprint",
+      "$49/mo SoulFood OS"
+    ],
+    "target_clients": "Black male entrepreneurs, everyday families, students, seniors",
+    "content_platforms": ["Instagram", "LinkedIn"],
+    "community_size": 80
+  },
+
+  "model": {
+    "routing": "qwen/qwen-2.5-72b-instruct",
+    "analysis": "anthropic/claude-sonnet-4-6",
+    "vision": "google/gemini-2.0-flash-001",
+    "temperature": 0.3,
+    "max_tokens": 1500
+  },
+
+  "persona": "chet",
+
+  "programs": [],
+
+  "discord": {
+    "enabled": false,
+    "operations_channel": "#operations",
+    "tag_coach_berry": true
+  },
+
+  "email": {
+    "enabled": false,
+    "to": "",
+    "from": "",
+    "smtp_host": ""
+  }
+}
