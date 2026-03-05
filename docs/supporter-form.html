@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulFood Sushi OS — Founding Supporters</title>
+    <style>
+        :root {
+            --gold:  #f0a500;
+            --green: #2ecc71;
+            --dark:  #111;
+            --card:  #1a1a1a;
+            --light: #e8e8e8;
+            --muted: #888;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            line-height: 1.65;
+        }
+
+        /* ─── UTILS ─────────────────────────────── */
+        .wrap { max-width: 800px; margin: 0 auto; padding: 52px 24px; }
+        .wrap + .wrap { padding-top: 0; }
+        .divider { border: none; border-top: 1px solid rgba(255,255,255,0.06); }
+        .chip {
+            display: inline-block;
+            background: rgba(240,165,0,.12);
+            border: 1px solid rgba(240,165,0,.35);
+            color: var(--gold);
+            font-size: .72rem; font-weight: 700;
+            letter-spacing: .12em; text-transform: uppercase;
+            padding: 4px 13px; border-radius: 20px;
+        }
+        .section-eyebrow {
+            font-size: .72rem; font-weight: 700;
+            letter-spacing: .14em; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 10px;
+        }
+        .section-h2 {
+            font-size: clamp(1.5rem, 4vw, 2.1rem);
+            font-weight: 800; color: #fff;
+            line-height: 1.2; margin-bottom: 16px;
+        }
+        .body-text { color: #bbb; font-size: .96rem; margin-bottom: 14px; }
+
+        /* ─── HERO ──────────────────────────────── */
+        .hero {
+            background: linear-gradient(160deg, #0d0d0d 55%, #1a1400 100%);
+            border-bottom: 1px solid rgba(240,165,0,.18);
+            padding: 56px 24px 44px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: clamp(1.9rem, 5.5vw, 3rem);
+            font-weight: 800; color: #fff;
+            line-height: 1.15; margin: 14px 0 10px;
+        }
+        .hero h1 span { color: var(--gold); }
+        .hero .hero-sub {
+            color: var(--muted); font-size: .97rem; margin-bottom: 22px;
+        }
+        .urgency-pill {
+            display: inline-block;
+            background: rgba(46,204,113,.1);
+            border: 1px solid rgba(46,204,113,.3);
+            color: var(--green);
+            font-size: .82rem; font-weight: 700;
+            padding: 6px 16px; border-radius: 20px;
+        }
+
+        /* ─── FOUNDER ───────────────────────────── */
+        .founder-card {
+            display: flex; align-items: center; gap: 20px;
+            background: rgba(240,165,0,.06);
+            border: 1px solid rgba(240,165,0,.2);
+            border-radius: 14px; padding: 20px 22px;
+        }
+        .founder-card img {
+            width: 84px; height: 84px; border-radius: 50%;
+            object-fit: cover; border: 3px solid var(--gold); flex-shrink: 0;
+        }
+        .founder-card h3 { color: var(--gold); font-size: .97rem; margin-bottom: 4px; }
+        .founder-card p  { font-size: .86rem; color: #aaa; margin: 0; }
+        .founder-card .f-tag { color: var(--green); font-weight: 700; font-size: .86rem; margin-top: 6px; }
+
+        /* ─── STATS ─────────────────────────────── */
+        .alert-bar {
+            background: rgba(240,165,0,.1);
+            border: 1px solid rgba(240,165,0,.3);
+            border-radius: 8px; padding: 13px 18px;
+            font-size: .9rem; font-weight: 700;
+            color: var(--gold); text-align: center;
+            margin-bottom: 20px;
+        }
+        .stats-row {
+            display: grid; grid-template-columns: repeat(3,1fr); gap: 14px;
+        }
+        .stat-card {
+            background: rgba(240,165,0,.06);
+            border: 1px solid rgba(240,165,0,.18);
+            border-radius: 12px; padding: 18px 14px; text-align: center;
+        }
+        .stat-card .num { font-size: 1.9rem; font-weight: 800; color: var(--gold); line-height: 1; margin-bottom: 5px; }
+        .stat-card .sl  { font-size: .75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+        .stat-card .sd  { font-size: .78rem; color: #777; margin-top: 3px; }
+
+        /* ─── WHO HURTING ───────────────────────── */
+        .who-grid {
+            display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 18px;
+        }
+        .who-card {
+            background: rgba(240,165,0,.05);
+            border: 1px solid rgba(240,165,0,.13);
+            border-radius: 10px; padding: 15px;
+        }
+        .who-card h4 { color: var(--gold); font-size: .88rem; margin-bottom: 7px; }
+        .who-card ul  { list-style: none; }
+        .who-card li  {
+            font-size: .8rem; color: #aaa;
+            padding: 2px 0 2px 13px; position: relative;
+        }
+        .who-card li:before { content:"·"; position:absolute; left:0; color:var(--gold); }
+
+        /* ─── TASHA ─────────────────────────────── */
+        .tasha-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0;
+        }
+        .tasha-card { border-radius: 12px; padding: 18px; }
+        .tasha-card.money  { background: rgba(46,204,113,.09); border: 1px solid rgba(46,204,113,.22); }
+        .tasha-card.income { background: rgba(240,165,0,.07); border: 1px solid rgba(240,165,0,.18); }
+        .tasha-card h4 { font-size: .92rem; margin-bottom: 9px; }
+        .tasha-card.money  h4 { color: var(--green); }
+        .tasha-card.income h4 { color: var(--gold); }
+        .tasha-card p { font-size: .85rem; color: #bbb; margin: 0; }
+        .tasha-result {
+            background: rgba(46,204,113,.06);
+            border-left: 4px solid var(--green);
+            border-radius: 0 8px 8px 0;
+            padding: 14px 18px; font-size: .93rem; font-weight: 600; color: #ddd;
+        }
+
+        /* ─── TRACTION ──────────────────────────── */
+        .traction-row {
+            display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 18px 0 14px;
+        }
+        .traction-card {
+            background: var(--card); border: 1px solid rgba(46,204,113,.18);
+            border-radius: 10px; padding: 16px; text-align: center;
+        }
+        .traction-card .tn { font-size: 1.75rem; font-weight: 800; color: var(--green); margin-bottom: 3px; }
+        .traction-card .tl { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+
+        /* ─── WHAT FUNDS ────────────────────────── */
+        .funds-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 18px 0;
+        }
+        .fund-item {
+            background: var(--card); border: 1px solid rgba(255,255,255,.07);
+            border-radius: 10px; padding: 15px;
+            display: flex; align-items: flex-start; gap: 13px;
+        }
+        .fund-pct { font-size: 1.35rem; font-weight: 800; color: var(--gold); flex-shrink: 0; line-height: 1; }
+        .fund-detail h4 { font-size: .85rem; color: #ddd; margin-bottom: 2px; }
+        .fund-detail p  { font-size: .76rem; color: #666; margin: 0; }
+        .roi-strip {
+            display: grid; grid-template-columns: repeat(3,1fr); gap: 10px;
+            background: rgba(46,204,113,.07);
+            border: 1px solid rgba(46,204,113,.18);
+            border-radius: 10px; padding: 16px 18px; margin-top: 16px; text-align: center;
+        }
+        .roi-strip .rn { font-size: 1.45rem; font-weight: 800; color: var(--green); }
+        .roi-strip .rl { font-size: .72rem; color: var(--muted); }
+
+        /* ─── FORM SECTION ──────────────────────── */
+        .form-header {
+            border-top: 2px solid var(--gold);
+            padding-top: 36px; margin-bottom: 30px;
+        }
+        .form-header h2 { font-size: 1.7rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
+        .form-header p  { color: var(--muted); font-size: .92rem; }
+
+        .form-group { margin-bottom: 22px; }
+
+        label {
+            display: block; margin-bottom: 7px;
+            font-weight: 600; font-size: .88rem; color: var(--green);
+        }
+
+        input, textarea {
+            width: 100%; padding: 12px 14px;
+            border: 2px solid rgba(46,204,113,.22);
+            border-radius: 8px;
+            background: rgba(255,255,255,.06);
+            color: white; font-size: 15px;
+            transition: border-color .25s;
+        }
+        input:focus, textarea:focus {
+            outline: none; border-color: var(--green);
+            background: rgba(255,255,255,.09);
+        }
+
+        /* track cards */
+        .track-grid {
+            display: grid; grid-template-columns: repeat(3,1fr); gap: 13px;
+        }
+        .track-option {
+            padding: 18px 14px;
+            border: 2px solid rgba(46,204,113,.18);
+            border-radius: 12px; cursor: pointer;
+            transition: all .22s; text-align: center;
+        }
+        .track-option:hover   { border-color: var(--green); background: rgba(46,204,113,.07); }
+        .track-option.selected { border-color: var(--green); background: rgba(46,204,113,.14); }
+        .track-option.sponsor-option { border-color: rgba(240,165,0,.25); }
+        .track-option.sponsor-option:hover   { border-color: var(--gold); background: rgba(240,165,0,.08); }
+        .track-option.sponsor-option.selected { border-color: var(--gold); background: rgba(240,165,0,.13); }
+        .track-option h3 { font-size: .95rem; margin-bottom: 7px; }
+        .track-option.sponsor-option h3 { color: var(--gold); }
+        .track-option:not(.sponsor-option) h3 { color: var(--gold); }
+        .track-option p  { font-size: .8rem; color: #aaa; line-height: 1.4; }
+        .track-option small { font-size: .73rem; color: #666; display: block; margin-top: 6px; }
+
+        /* calculator */
+        .calculator {
+            background: rgba(46,204,113,.07);
+            border: 1px solid rgba(46,204,113,.18);
+            padding: 17px; border-radius: 10px; margin: 14px 0;
+        }
+        .calculator h3 { color: var(--green); margin-bottom: 11px; font-size: .92rem; }
+        .calc-result {
+            background: rgba(255,255,255,.07);
+            padding: 13px; border-radius: 8px;
+        }
+        .calc-result p { margin: 5px 0; font-size: .9rem; }
+        .calc-result strong { color: var(--gold); }
+
+        /* benefits */
+        .benefit-box {
+            background: rgba(240,165,0,.07);
+            border: 1px solid rgba(240,165,0,.18);
+            border-radius: 12px; padding: 18px; margin: 16px 0;
+        }
+        .benefit-box h3 { color: var(--gold); margin-bottom: 12px; font-size: .95rem; }
+        .benefit-box ul  { list-style: none; }
+        .benefit-box li  {
+            padding: 6px 0 6px 20px; position: relative;
+            font-size: .88rem; color: #ccc;
+        }
+        .benefit-box li:before { content:"✓"; position:absolute; left:0; color:var(--green); font-weight:700; }
+
+        /* youth + sponsor box */
+        .youth-box {
+            background: rgba(46,204,113,.05);
+            border: 1px solid rgba(46,204,113,.2);
+            border-radius: 12px; padding: 18px; margin: 16px 0;
+        }
+        .youth-box h3 { color: var(--green); margin-bottom: 9px; font-size: .95rem; }
+        .youth-box .yi { font-size: .86rem; color: #999; margin-bottom: 11px; }
+        .youth-box ul  { list-style: none; }
+        .youth-box li  {
+            padding: 5px 0 5px 20px; position: relative;
+            font-size: .85rem; color: #bbb;
+        }
+        .youth-box li:before { content:"✓"; position:absolute; left:0; color:var(--green); font-weight:700; }
+        .youth-box .yq {
+            margin-top: 13px; font-size: .85rem;
+            font-weight: 700; color: var(--gold); font-style: italic;
+        }
+
+        /* sponsor pack highlight */
+        .sponsor-highlight {
+            background: rgba(240,165,0,.07);
+            border: 1px solid rgba(240,165,0,.25);
+            border-radius: 10px; padding: 15px 18px; margin-top: 13px;
+        }
+        .sponsor-highlight h4 { color: var(--gold); font-size: .9rem; margin-bottom: 6px; }
+        .sponsor-highlight p  { font-size: .83rem; color: #aaa; margin: 0; }
+
+        /* submit */
+        .submit-btn {
+            width: 100%; padding: 16px;
+            background: var(--green); color: #111;
+            border: none; border-radius: 10px;
+            font-size: 1.08rem; font-weight: 800;
+            cursor: pointer; transition: all .22s;
+            margin-top: 6px; letter-spacing: .025em;
+        }
+        .submit-btn:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(46,204,113,.32);
+        }
+
+        /* disclaimer */
+        .disclaimer {
+            margin-top: 20px; padding: 13px 16px;
+            background: rgba(140,30,20,.08);
+            border-left: 3px solid rgba(180,40,30,.5);
+            border-radius: 0 7px 7px 0;
+            font-size: .78rem; color: #777;
+        }
+        .disclaimer strong { color: #c0392b; }
+
+        /* responsive */
+        @media (max-width: 620px) {
+            .stats-row, .traction-row, .roi-strip { grid-template-columns: 1fr; }
+            .who-grid, .tasha-grid, .funds-grid   { grid-template-columns: 1fr; }
+            .track-grid                            { grid-template-columns: 1fr; }
+            .founder-card { flex-direction: column; text-align: center; }
+            .hero { padding: 40px 20px 34px; }
+            .wrap { padding: 40px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<div class="hero">
+    <div class="chip">NEO Gents Consultancy · Oakland, CA</div>
+    <h1>Help <span>Oakland</span> Not Miss This Wave.</h1>
+    <p class="hero-sub">The Black Panther Party's 10-Point Program, Automated for 2026.</p>
+    <div class="urgency-pill">Founding cohort now open · Limited spots</div>
+</div>
+
+<!-- ════════════════════════════════════════
+     FOUNDER — trust signal, above the fold
+════════════════════════════════════════ -->
+<div class="wrap" style="padding-bottom: 32px;">
+    <div class="founder-card">
+        <img src="../assets/darion.png" alt="Darion Jefferson, Founder of NEO Gents">
+        <div>
+            <h3>Darion Jefferson (Coach Berry) — Founder, NEO Gents Consultancy</h3>
+            <p>Oakland, CA. Film degree. Black Male Achievement after-school director. Built AI systems for the families Silicon Valley overlooks. Food stamps and FOMO set a fire in me that's still burning.</p>
+            <p class="f-tag">"We are not missing this wave."</p>
+        </div>
+    </div>
+</div>
+
+<hr class="divider">
+
+<!-- ════════════════════════════════════════
+     THE STAKES — tight, urgent
+════════════════════════════════════════ -->
+<div class="wrap">
+    <div class="section-eyebrow">The Crisis</div>
+    <h2 class="section-h2">Black Americans Have Missed Every Major Wealth-Building Wave.<br><span style="color:var(--gold);">AI Is the Last One We Can Afford to Miss.</span></h2>
+    <p class="body-text">6.4:1 wealth gap. Redlining cost Black families $212B in lost home equity. The wealth gap hasn't moved in 30+ years — despite more degrees than ever. Now a $15.7 trillion AI economy is forming. The adoption gap between Global South and Global North is already widening.</p>
+
+    <div class="alert-bar">AI is here. And it's moving faster than any wave before it.</div>
+
+    <div class="stats-row" style="margin-top: 20px;">
+        <div class="stat-card">
+            <div class="num">$15.7T</div>
+            <div class="sl">AI Economy</div>
+            <div class="sd">AI automation economy by 2030</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">92%</div>
+            <div class="sl">Small Biz Gap</div>
+            <div class="sd">of small businesses lack time for growth</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">$2,700</div>
+            <div class="sl">Annual Loss</div>
+            <div class="sd">avg leaked per Black household/yr</div>
+        </div>
+    </div>
+
+    <p class="body-text" style="margin-top: 20px; color: #ccc; font-weight: 600;">Who's hurting right now:</p>
+    <div class="who-grid">
+        <div class="who-card">
+            <h4>Business Owners</h4>
+            <ul>
+                <li>Lose 15+ hrs/week on admin + follow-up</li>
+                <li>Miss revenue — can't respond fast enough</li>
+            </ul>
+        </div>
+        <div class="who-card">
+            <h4>Students</h4>
+            <ul>
+                <li>Have skills, no system to monetize them</li>
+                <li>Trading time for money with no leverage</li>
+            </ul>
+        </div>
+        <div class="who-card">
+            <h4>Parents &amp; Seniors</h4>
+            <ul>
+                <li>Leak $200–$500/mo on forgotten subscriptions</li>
+                <li>Overwhelmed by tech they don't understand</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<hr class="divider">
+
+<!-- ════════════════════════════════════════
+     TASHA — proof it works
+════════════════════════════════════════ -->
+<div class="wrap">
+    <div class="section-eyebrow">SoulFood Sushi OS · How It Works</div>
+    <h2 class="section-h2">Life Audit AI That Recovers an Average of <span style="color:var(--gold);">$295/Month</span> for Everyday Families</h2>
+    <p class="body-text">Drop your bank statements + resume + goals doc. The system reads them and tells you exactly where you're leaking money — and how to fix it. No jargon. Plain English.</p>
+
+    <p style="color:#ccc; font-weight:600; margin-bottom: 5px; font-size: .93rem;">Real example. Tasha works retail. Has a kid. Wants to get ahead.</p>
+
+    <div class="tasha-grid">
+        <div class="tasha-card money">
+            <h4>💰 Money Audit</h4>
+            <p>"You're spending $250/mo on food delivery + $45 on forgotten subscriptions. Cancel those = <strong style="color:var(--green);">$295/mo freed up</strong>. Build a $500 emergency fund in 2 months, then attack your highest-interest card."</p>
+        </div>
+        <div class="tasha-card income">
+            <h4>📈 Income Opportunity</h4>
+            <p>"Your customer service skills + beauty interest = press-on nails side hustle. Week 1: 3 designs. Week 2: Instagram + $20 starter kit. Week 3: First 3 sales at $25/pair."</p>
+        </div>
+    </div>
+
+    <div class="tasha-result">
+        Tasha goes from survival mode to stacking mode in 90 days. Not because she got a raise.
+        Because AI showed her the gaps she couldn't see.<br>
+        <span style="color:var(--gold);">This is economic self-determination, automated.</span>
+    </div>
+</div>
+
+<hr class="divider">
+
+<!-- ════════════════════════════════════════
+     TRACTION — we're real
+════════════════════════════════════════ -->
+<div class="wrap">
+    <div class="section-eyebrow">Traction &amp; Validation</div>
+    <h2 class="section-h2">Built in Public. Zero Marketing. Zero Churn.</h2>
+
+    <div class="traction-row">
+        <div class="traction-card">
+            <div class="tn">80+</div>
+            <div class="tl">Community members</div>
+        </div>
+        <div class="traction-card">
+            <div class="tn">3</div>
+            <div class="tl">Live pilot systems</div>
+        </div>
+        <div class="traction-card">
+            <div class="tn">0</div>
+            <div class="tl">Churn on all pilots</div>
+        </div>
+    </div>
+
+    <p class="body-text">80 inbound requests — organic, zero marketing. Lead Gen Agent + Receptionist, Website with AI Chatbot. All systems still running months later. <strong style="color:#ddd;">People use it when you build it. Now we charge.</strong></p>
+</div>
+
+<hr class="divider">
+
+<!-- ════════════════════════════════════════
+     WHERE YOUR MONEY GOES
+════════════════════════════════════════ -->
+<div class="wrap">
+    <div class="section-eyebrow">The Ask · $30,000</div>
+    <h2 class="section-h2">"$30,000 Doesn't Just Fund a Business.<br>It Multiplies in a Community."</h2>
+    <p class="body-text">Applying to the All People Powered Accelerator. No equity taken. No white label. Just execution. Here's exactly where every dollar goes:</p>
+
+    <div class="funds-grid">
+        <div class="fund-item">
+            <div class="fund-pct">40%</div>
+            <div class="fund-detail">
+                <h4>SoulFood Sushi OS MVP · $12K</h4>
+                <p>File parsing · AI analysis · plain-English output · security audit · public beta with 100 families</p>
+            </div>
+        </div>
+        <div class="fund-item">
+            <div class="fund-pct">23%</div>
+            <div class="fund-detail">
+                <h4>Sales + Marketing · $7K</h4>
+                <p>YouTube · TikTok · paid ads · Oakland Tech Week · email nurture</p>
+            </div>
+        </div>
+        <div class="fund-item">
+            <div class="fund-pct">17%</div>
+            <div class="fund-detail">
+                <h4>Ops + Infrastructure · $5K</h4>
+                <p>Oracle Cloud + n8n + Claude Code — we build what we sell, no white-label fees</p>
+            </div>
+        </div>
+        <div class="fund-item">
+            <div class="fund-pct">10%</div>
+            <div class="fund-detail">
+                <h4>Legal + Compliance · $3K</h4>
+                <p>Data privacy · TOS · LLC + contracts · E&amp;O insurance</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="roi-strip">
+        <div>
+            <div class="rn">$6,337</div>
+            <div class="rl">MRR by Day 90</div>
+        </div>
+        <div>
+            <div class="rn">$28,137</div>
+            <div class="rl">Total 90-Day Revenue</div>
+        </div>
+        <div>
+            <div class="rn">$29,500</div>
+            <div class="rl">/mo returned to Oakland</div>
+        </div>
+    </div>
+
+    <p style="margin-top:14px; font-size:.85rem; color:#777; text-align:center; font-style:italic;">"Every $1 of this grant returns $295/month to a family quietly leaking it. That is the ROI this community deserves."</p>
+</div>
+
+<hr class="divider">
+
+<!-- ════════════════════════════════════════
+     FORM
+════════════════════════════════════════ -->
+<div class="wrap">
+    <div class="form-header">
+        <h2>I'm In. Count Me In.</h2>
+        <p>Three ways to support. Pick the one that fits you.</p>
+    </div>
+
+    <form id="supporterForm">
+
+        <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" required placeholder="Your name">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required placeholder="you@email.com">
+        </div>
+
+        <!-- Track Selection — 3 clear buyer types -->
+        <div class="form-group">
+            <label>Choose Your Track *</label>
+            <div class="track-grid">
+
+                <div class="track-option" data-track="revenue" data-min="100">
+                    <h3>💰 Revenue Share</h3>
+                    <p>Get paid back 2x your investment from quarterly revenue</p>
+                    <small>Min $100 · Individuals &amp; community members</small>
+                </div>
+
+                <div class="track-option" data-track="equity" data-min="500">
+                    <h3>📈 Equity</h3>
+                    <p>Own actual shares in NEO Gents / SFS — unlimited upside</p>
+                    <small>Min $500 · via Republic or WeFunder Q2 2026</small>
+                </div>
+
+                <div class="track-option sponsor-option" data-track="sponsor" data-min="999" data-fixed="999">
+                    <h3>🏛️ Sponsor Pack</h3>
+                    <p>Fully sponsor a Youth Partner pair through the program</p>
+                    <small>$999 flat · Churches, schools, nonprofits, credit unions</small>
+                </div>
+
+            </div>
+            <input type="hidden" id="track" name="track" required>
+        </div>
+
+        <div class="form-group" id="amountGroup">
+            <label for="amount">Investment Amount ($) *</label>
+            <input type="number" id="amount" name="amount" min="100" step="100" required placeholder="100">
+        </div>
+
+        <!-- Calculator -->
+        <div class="calculator" id="calculator" style="display:none;">
+            <h3>What This Looks Like</h3>
+            <div class="calc-result" id="calcResult"></div>
+        </div>
+
+        <!-- Supporter Benefits -->
+        <div class="benefit-box">
+            <h3>✨ Every Founding Supporter Gets</h3>
+            <ul>
+                <li>Early access to SoulFood Sushi OS beta</li>
+                <li>Private Discord with Coach Berry + dev team</li>
+                <li><strong>Older Friend Affiliate Program:</strong> 30% commission on every signup through your link — recurring, for life</li>
+                <li>Lifetime 20% discount on all NEO Gents products</li>
+                <li>Name on the Founding Supporters wall</li>
+                <li>Priority access to every new SFS feature as it ships</li>
+            </ul>
+        </div>
+
+        <!-- Youth Track + Sponsor Pack -->
+        <div class="youth-box">
+            <h3>🧒🏾 Your Support Funds the Youth Track — $0 Forever to Kids</h3>
+            <p class="yi">Every dollar raised helps sponsor Youth Partner pairs at zero cost to them. 5 pairs per cohort.</p>
+            <ul>
+                <li>Ages 10–14 paired with an older friend (16+) — not a parent, not a teacher. Community sibling energy.</li>
+                <li>Junior learns: SoulFood OS basics, money goals, business fundamentals</li>
+                <li>Older partner learns: n8n, AI tools, networking, full COMP curriculum</li>
+                <li>50/50 ownership of the business they build — NEO Gents takes 0%</li>
+            </ul>
+
+            <div class="sponsor-highlight">
+                <h4>🏛️ NEO 4 Life Sponsor Pack — $999 (for organizations)</h4>
+                <p>Churches, schools, nonprofits, and credit unions pay $999 to fully sponsor one youth pair. You get: named recognition, a quarterly impact report on the team you funded, and first right of refusal to invest in their business. 5 sponsor packs per cohort = $4,995. Zero cost to the children — ever.</p>
+            </div>
+
+            <p class="yq">"We don't charge children. We never will. The community pays for them — and in return, we build the next generation of founders who will fund the one after that."</p>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Anything you want Coach Berry to know?</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Why you're in, questions, your org name if you're a sponsor..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Reserve My Founding Supporter Spot →</button>
+
+        <div class="disclaimer">
+            <strong>⚠️ Note:</strong> This is not a solicitation for investment. Revenue Share contributors fund product development with defined payback terms. Equity investors complete an SEC-compliant process via Republic or WeFunder. By submitting, you agree to be contacted by NEO Gents about your application.
+        </div>
+
+    </form>
+</div>
+
+<script>
+    const trackOptions = document.querySelectorAll('.track-option');
+    const trackInput   = document.getElementById('track');
+    const amountInput  = document.getElementById('amount');
+    const amountGroup  = document.getElementById('amountGroup');
+    const calculator   = document.getElementById('calculator');
+    const calcResult   = document.getElementById('calcResult');
+
+    trackOptions.forEach(option => {
+        option.addEventListener('click', () => {
+            trackOptions.forEach(opt => opt.classList.remove('selected'));
+            option.classList.add('selected');
+
+            const track = option.dataset.track;
+            const min   = parseInt(option.dataset.min);
+            const fixed = option.dataset.fixed;
+
+            trackInput.value  = track;
+            amountInput.min   = min;
+
+            if (fixed) {
+                amountInput.value    = fixed;
+                amountInput.readOnly = true;
+                amountInput.style.opacity = '0.6';
+            } else {
+                amountInput.readOnly = false;
+                amountInput.style.opacity = '1';
+                if (!amountInput.value || parseInt(amountInput.value) < min) {
+                    amountInput.value = min;
+                }
+            }
+
+            calculateReturns();
+        });
+    });
+
+    function calculateReturns() {
+        const track  = trackInput.value;
+        const amount = parseInt(amountInput.value);
+
+        if (!track || !amount) { calculator.style.display = 'none'; return; }
+        calculator.style.display = 'block';
+
+        if (track === 'revenue') {
+            const pct         = (amount / 100) * 0.5;
+            const totalReturn = amount * 2;
+            calcResult.innerHTML = `
+                <p><strong>Revenue Share:</strong> ${pct}% of quarterly gross revenue</p>
+                <p><strong>Total Payout Cap:</strong> $${totalReturn.toLocaleString()} (2x your investment)</p>
+                <p><strong>Estimated Timeline:</strong> 12–18 months</p>
+                <p style="margin-top:8px;font-size:.82rem;color:#888;">If SFS earns $20K/quarter, you receive $${(20000*(pct/100)).toFixed(0)}/quarter until paid out.</p>
+            `;
+        } else if (track === 'equity') {
+            calcResult.innerHTML = `
+                <p><strong>Investment:</strong> $${amount.toLocaleString()}</p>
+                <p><strong>Platform:</strong> Republic or WeFunder (Q2 2026)</p>
+                <ul style="margin-top:8px;padding-left:18px;font-size:.88rem;color:#bbb;">
+                    <li>Actual ownership shares in NEO Gents / SFS</li>
+                    <li>Voting rights proportional to shares</li>
+                    <li>Unlimited upside — no 2x cap</li>
+                    <li>Exit payout if NEO Gents sells or IPOs</li>
+                </ul>
+            `;
+        } else if (track === 'sponsor') {
+            calcResult.innerHTML = `
+                <p><strong>Sponsor Pack — $999</strong></p>
+                <p>You are fully sponsoring <strong>one Youth Partner pair</strong> through the program.</p>
+                <ul style="margin-top:8px;padding-left:18px;font-size:.88rem;color:#bbb;">
+                    <li>Named recognition on the Founding Sponsors wall</li>
+                    <li>Quarterly impact report on the pair you funded</li>
+                    <li>First right to invest when their business launches</li>
+                    <li>Zero cost to the youth — ever</li>
+                </ul>
+                <p style="margin-top:8px;font-size:.82rem;color:#888;">5 sponsor packs per cohort · $4,995 fully funds one cohort.</p>
+            `;
+        }
+    }
+
+    amountInput.addEventListener('input', calculateReturns);
+
+    document.getElementById('supporterForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!trackInput.value) {
+            alert('Please choose a track before submitting.');
+            return;
+        }
+
+        const form      = e.target;
+        const submitBtn = form.querySelector('.submit-btn');
+        submitBtn.textContent = 'Sending...';
+        submitBtn.disabled    = true;
+
+        const payload = {
+            name:   document.getElementById('name').value,
+            email:  document.getElementById('email').value,
+            track:  trackInput.value,
+            amount: amountInput.value,
+            notes:  document.getElementById('notes').value
+        };
+
+        try {
+            const res = await fetch('https://formspree.io/f/xykngpkb', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (res.ok) {
+                submitBtn.textContent      = '✓ Spot Reserved!';
+                submitBtn.style.background = '#27ae60';
+                alert('🎉 You\'re in!\n\nCoach Berry will reach out within 48 hours at ' + payload.email + ' with:\n\n✓ Discord invite\n✓ Affiliate link setup\n✓ Payment + next steps\n\nWelcome to the SFS family! 🍣');
+                form.reset();
+                trackOptions.forEach(opt => opt.classList.remove('selected'));
+                amountInput.readOnly      = false;
+                amountInput.style.opacity = '1';
+                calculator.style.display  = 'none';
+                submitBtn.textContent      = 'Reserve My Founding Supporter Spot →';
+                submitBtn.style.background = '';
+                submitBtn.disabled         = false;
+            } else {
+                throw new Error('failed');
+            }
+        } catch {
+            submitBtn.textContent = 'Reserve My Founding Supporter Spot →';
+            submitBtn.disabled    = false;
+            alert('Something went wrong. Email npc@neogents.ai directly.');
+        }
+    });
+</script>
+</body>
+</html>
