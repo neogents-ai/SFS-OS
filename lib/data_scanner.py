@@ -74,8 +74,9 @@ def read_files(file_paths: list, max_chars: int = 20000) -> str:
         except Exception as e:
             content = f"[Error reading file: {e}]"
 
-        header = f"\n--- {filename} ---\n"
-        chunk = header + content
+        header = f"\n<data file='{filename}'>\n"
+        footer = "\n</data>\n"
+        chunk = header + content + footer
         if total + len(chunk) > max_chars:
             remaining = max_chars - total
             if remaining > len(header):

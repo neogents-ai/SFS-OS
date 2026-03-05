@@ -5,7 +5,7 @@ Always runs — no data files required (reads from config).
 """
 import json
 import os
-from agents.base import AgentResult
+from agents.base import AgentResult, parse_json
 from lib.client import get_client, ANALYSIS_MODEL
 from lib.data_scanner import read_files
 
@@ -50,10 +50,11 @@ def run(manifest: dict, client, config: dict) -> AgentResult:
             max_tokens=config.get("model", {}).get("max_tokens", 1500),
         )
         raw = response.choices[0].message.content.strip()
-        findings = json.loads(raw)
+        findings = parse_json(raw)
         return AgentResult(domain="milestone", mode="business", success=True, findings=findings, raw_text=raw)
     except json.JSONDecodeError as e:
+        raw = locals().get("raw", "")
         return AgentResult(domain="milestone", mode="business", success=False,
-                           error=f"JSON parse error: {e}", raw_text=raw if "raw" in dir() else None)
+                           error=f"JSON parse error: {e}", raw_text=raw)
     except Exception as e:
         return AgentResult(domain="milestone", mode="business", success=False, error=str(e))

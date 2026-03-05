@@ -5,7 +5,7 @@ Runs with or without a family_context.txt — degrades gracefully using config.f
 """
 import json
 import os
-from agents.base import AgentResult, DATA_TYPE_TEXT
+from agents.base import AgentResult, DATA_TYPE_TEXT, parse_json
 from lib.client import get_client, ANALYSIS_MODEL
 from lib.data_scanner import read_files
 
@@ -50,7 +50,7 @@ def run(manifest: dict, client, config: dict) -> AgentResult:
             max_tokens=config.get("model", {}).get("max_tokens", 1500),
         )
         raw = response.choices[0].message.content.strip()
-        findings = json.loads(raw)
+        findings = parse_json(raw)
         return AgentResult(domain="family", mode="personal", success=True, findings=findings, raw_text=raw)
     except json.JSONDecodeError as e:
         return AgentResult(domain="family", mode="personal", success=False,

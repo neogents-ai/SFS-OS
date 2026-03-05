@@ -30,6 +30,15 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).parent
 load_dotenv(BASE_DIR / ".env")
 
+
+def _data_root(config: dict) -> Path:
+    """Return the data drop folder — Desktop/<hq_name> if it exists, else BASE_DIR/data."""
+    hq = config.get("hq_name", "")
+    desktop = Path.home() / "Desktop" / hq
+    if hq and desktop.exists():
+        return desktop
+    return BASE_DIR / "data"
+
 from lib.client import get_client, ANALYSIS_MODEL, ROUTING_MODEL
 from lib.data_scanner import scan, has_data
 from lib.brief_writer import write_business_dashboard, write_personal_brief, _date_slug
@@ -191,7 +200,7 @@ def run_decision_filter(business_manifest: dict, personal_manifest: dict):
 # ---------------------------------------------------------------------------
 
 def run_business(config: dict, client) -> tuple[list, list]:
-    data_dir = str(BASE_DIR / "data" / "business")
+    data_dir = str(_data_root(config) / "business")
     manifest = scan(data_dir)
     results = []
     skipped = []
@@ -230,7 +239,7 @@ def run_business(config: dict, client) -> tuple[list, list]:
 # ---------------------------------------------------------------------------
 
 def run_personal(config: dict, client) -> tuple[list, list]:
-    data_dir = str(BASE_DIR / "data" / "personal")
+    data_dir = str(_data_root(config) / "personal")
     manifest = scan(data_dir)
     results = []
     skipped = []
@@ -325,8 +334,8 @@ def main():
 
     emit_event("plan", "active", config)
 
-    biz_manifest = scan(str(BASE_DIR / "data" / "business"))
-    per_manifest  = scan(str(BASE_DIR / "data" / "personal"))
+    biz_manifest = scan(str(_data_root(config) / "business"))
+    per_manifest  = scan(str(_data_root(config) / "personal"))
     run_decision_filter(biz_manifest, per_manifest)
 
     all_results = []
