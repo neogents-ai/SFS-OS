@@ -156,5 +156,5 @@ Edit one line in `config/neo_gents.json`:
   <strong>NEO Gents Consultancy</strong> · Oakland, CA<br>
   <a href="mailto:npc@neogents.ai">npc@neogents.ai</a> · <a href="https://neogents.io">neogents.io</a>
   <br><br>
-  <em>"We don't rent tools. We build them."</em>
+  <em>"AI is a solution, not a revolution!"</em>
 </div>
