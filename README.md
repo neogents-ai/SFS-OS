@@ -37,8 +37,8 @@ Three personas — all embodied by **Nori Maki** (Matrix meets Wakanda):
 
 | Persona | Mode |
 |---|---|
-| **Chet** | Business owner / COO |
-| **Family CFO** | Parent / household finance |
+| **Nori** | Business owner / COO |
+| **Family CFO** | Parent / Life Audit |
 | **Mentor** | Student / career growth |
 
 ---
