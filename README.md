@@ -53,7 +53,7 @@ Three personas — all embodied by **Nori Maki** (Matrix meets Wakanda):
 
 That's what your support makes possible.
 
-**[→ Become a Founding Supporter](https://supporter.neogents.ai)**
+**[→ Become a Founding Supporter](https://neogents-ai.github.io/SFS-Supporter)**
 
 | Track | Minimum | What You Get |
 |---|---|---|
