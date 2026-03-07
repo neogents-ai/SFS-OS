@@ -10,13 +10,13 @@
 
 ---
 
-> *"The Black Panther Party's 10-Point Program — automated for 2026."*
+> *"The Black Panther Party's 10-Point Program — automated for 2026 and BEYOND!"*
 
 ---
 
 ## The Problem
 
-Black families in America are losing **$295/month** on average to financial leaks they can't see — overdraft fees, unused subscriptions, underpriced labor, missed tax deductions. The tools that would catch these leaks were built for people with accountants.
+Black families in America are losing on average **$295/month** on average to financial leaks they can't see — overdraft fees, unused subscriptions, underpriced labor, missed tax deductions. The tools that would catch these leaks were built for people with accountants.
 
 We don't have accountants. We have each other.
 
@@ -26,7 +26,7 @@ SoulFood Sushi OS is the accountant, COO, and life coach we never had — runnin
 
 ## What It Does
 
-Drop your bank statements, goals doc, and calendar. A seed agent (Nori Maki) dispatches domain specialists and produces two weekly outputs — automatically, every week, on a VPS you own:
+Drop your bank statements, calendar. goals, dreams, wants, what-ifs and shit you're just wondering. A seed agent (Nori Maki) dispatches domain specialists and produces two weekly outputs — automatically, every week, on a VPS you own:
 
 | Output | When |
 |---|---|
