@@ -81,15 +81,15 @@ def load_persona(config: dict) -> tuple[str, str]:
     return persona_id, system_prompt
 
 
-def read_memory() -> str:
-    mem_path = BASE_DIR / "memory" / "nori-memory.md"
+def read_memory(persona_id: str = "nori") -> str:
+    mem_path = BASE_DIR / "memory" / f"{persona_id}-memory.md"
     if mem_path.exists():
         return mem_path.read_text()
     return ""
 
 
-def update_memory(results: list, config: dict):
-    mem_path = BASE_DIR / "memory" / "nori-memory.md"
+def update_memory(results: list, config: dict, persona_id: str = "nori"):
+    mem_path = BASE_DIR / "memory" / f"{persona_id}-memory.md"
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
 
     milestone = config.get("milestone", {})
@@ -110,8 +110,8 @@ def update_memory(results: list, config: dict):
     mrr = rv_result.findings.get("mrr_current", "$0") if rv_result else "$0"
     leads = rv_result.findings.get("leads_in", "0") if rv_result else "0"
 
-    content = f"""# Nori Memory File
-**Agent:** Nori — COO / Chief of Staff, NEO Gents Consultancy
+    content = f"""# {persona_id.title()} Memory File
+**Agent:** {persona_id.title()} — NEO Gents Consultancy
 **Last updated:** {now}
 
 ---
@@ -155,7 +155,7 @@ def update_memory(results: list, config: dict):
 - Check if blocking condition above has changed before running agents.
 """
     mem_path.write_text(content)
-    print(f"  [nori] Memory updated: {mem_path}")
+    print(f"  [{persona_id}] Memory updated: {mem_path}")
 
 
 # ---------------------------------------------------------------------------
@@ -326,7 +326,7 @@ def main():
     print(f"[nori/{persona_id}] Persona: {persona_id} | Mascot: Nori Maki")
 
     # Read memory from last session
-    memory = read_memory()
+    memory = read_memory(persona_id)
     if memory:
         print(f"[nori/{persona_id}] Memory loaded from last session.")
 
@@ -377,7 +377,7 @@ def main():
         print(f"[nori] Personal brief saved: {path}")
         emit_event("dashboard", "done", config, artifact_ref=str(path))
 
-    update_memory(all_results, config)
+    update_memory(all_results, config, persona_id)
 
     successes = sum(1 for r in all_results if r.success)
     failures  = sum(1 for r in all_results if not r.success)
