@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-SFS-OS Seed Agent — Chet
+SFS-OS Seed Agent — Nori
 COO and Chief of Staff, NEO Gents Consultancy
 
-Runs every week. Scans data/, applies Chet's decision filter,
+Runs every week. Scans data/, applies Nori's decision filter,
 dispatches domain agents, assembles and saves weekly briefs.
 
 Usage:
@@ -12,8 +12,9 @@ Usage:
   python seed.py --mode personal
 
 Data drops:
-  data/business/  — leads.csv, crm_notes.txt, revenue_ytd.csv, goals_2026.txt
-  data/personal/  — bank_MONTH.csv, calendar.txt, goals.txt, family_context.txt
+  data/inbox/     — drop anything here, AI routes it automatically
+  data/business/  — or drop directly: leads.csv, crm_notes.txt, revenue_ytd.csv
+  data/personal/  — or drop directly: bank_MONTH.csv, calendar.txt, goals.txt
 """
 import argparse
 import json
@@ -41,8 +42,10 @@ def _data_root(config: dict) -> Path:
 
 from lib.client import get_client, ANALYSIS_MODEL, ROUTING_MODEL
 from lib.data_scanner import scan, has_data
-from lib.brief_writer import write_business_dashboard, write_personal_brief, _date_slug
+from lib.brief_writer import write_business_dashboard, write_personal_brief, write_security_brief, _date_slug
+from lib.classifier import classify_inbox
 from lib.discord_stub import post_dashboard
+from lib.db import init_db
 
 from agents.base import DATA_TYPE_CSV, DATA_TYPE_TEXT, DATA_TYPE_JSON
 import agents.business.revenue_agent   as revenue_agent
@@ -51,6 +54,7 @@ import agents.business.team_agent      as team_agent
 import agents.business.risk_agent      as risk_agent
 import agents.personal.money_agent     as money_agent
 import agents.personal.time_agent      as time_agent
+import agents.security.ciso_agent      as ciso_agent
 import agents.personal.growth_agent    as growth_agent
 import agents.personal.family_agent    as family_agent
 
@@ -70,22 +74,22 @@ def load_persona(config: dict) -> tuple[str, str]:
     persona_id = config.get("persona", "chet")
     persona_path = BASE_DIR / "prompts" / "personas" / f"{persona_id}.txt"
     if not persona_path.exists():
-        print(f"  [nori] WARNING: persona file not found: {persona_path}. Falling back to chet.")
-        persona_id = "chet"
-        persona_path = BASE_DIR / "prompts" / "personas" / "chet.txt"
+        print(f"  [nori] WARNING: persona file not found: {persona_path}. Falling back to nori.")
+        persona_id = "nori"
+        persona_path = BASE_DIR / "prompts" / "personas" / "nori.txt"
     system_prompt = persona_path.read_text()
     return persona_id, system_prompt
 
 
 def read_memory() -> str:
-    mem_path = BASE_DIR / "memory" / "chet-memory.md"
+    mem_path = BASE_DIR / "memory" / "nori-memory.md"
     if mem_path.exists():
         return mem_path.read_text()
     return ""
 
 
 def update_memory(results: list, config: dict):
-    mem_path = BASE_DIR / "memory" / "chet-memory.md"
+    mem_path = BASE_DIR / "memory" / "nori-memory.md"
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
 
     milestone = config.get("milestone", {})
@@ -106,8 +110,8 @@ def update_memory(results: list, config: dict):
     mrr = rv_result.findings.get("mrr_current", "$0") if rv_result else "$0"
     leads = rv_result.findings.get("leads_in", "0") if rv_result else "0"
 
-    content = f"""# Chet Memory File
-**Agent:** Chet — COO / Chief of Staff, NEO Gents Consultancy
+    content = f"""# Nori Memory File
+**Agent:** Nori — COO / Chief of Staff, NEO Gents Consultancy
 **Last updated:** {now}
 
 ---
@@ -151,7 +155,7 @@ def update_memory(results: list, config: dict):
 - Check if blocking condition above has changed before running agents.
 """
     mem_path.write_text(content)
-    print(f"  [chet] Memory updated: {mem_path}")
+    print(f"  [nori] Memory updated: {mem_path}")
 
 
 # ---------------------------------------------------------------------------
@@ -165,7 +169,7 @@ def emit_event(activity_type: str, status: str, config: dict, artifact_ref: str 
         "agent_id": config.get("persona", "chet"),
         "parent_agent_id": None,
         "role": config.get("persona", "chet"),
-        "task_id": f"chet_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
+        "task_id": f"nori_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
         "activity_type": activity_type,
         "artifact_ref": artifact_ref,
         "status": status,
@@ -185,10 +189,10 @@ def emit_event(activity_type: str, status: str, config: dict, artifact_ref: str 
 # ---------------------------------------------------------------------------
 
 def run_decision_filter(business_manifest: dict, personal_manifest: dict):
-    print("\n[chet] Applying decision filter...")
+    print("\n[nori] Applying decision filter...")
     has_biz = "YES" if has_data(business_manifest, "csv", "text") else "NO — add business data files"
     print(f"  1. Revenue support in 30 days?  {has_biz}")
-    print(f"  2. Existing team member handles?  NO — Chet is orchestrating")
+    print(f"  2. Existing team member handles?  NO — Nori is orchestrating")
     print(f"  3. Coach Berry bottleneck?  CHECKING — milestone agent will assess")
     print(f"  4. Broken manual process?  CHECKING — risk agent will assess")
     print(f"  5. Framework applied?  Nate Herk (clean handoffs), Alicia Lyttle (fix before automate)")
@@ -205,7 +209,7 @@ def run_business(config: dict, client) -> tuple[list, list]:
     results = []
     skipped = []
 
-    print("\n[chet] Running business agents...")
+    print("\n[nori] Running business agents...")
 
     # Revenue — needs csv or text
     if has_data(manifest, DATA_TYPE_CSV, DATA_TYPE_TEXT):
@@ -244,7 +248,7 @@ def run_personal(config: dict, client) -> tuple[list, list]:
     results = []
     skipped = []
 
-    print("\n[chet] Running personal agents...")
+    print("\n[nori] Running personal agents...")
 
     # Money — needs csv
     if has_data(manifest, DATA_TYPE_CSV):
@@ -305,13 +309,13 @@ def save_brief(content: str, suffix: str) -> Path:
 # ---------------------------------------------------------------------------
 
 def main():
-    parser = argparse.ArgumentParser(description="SFS-OS Seed Agent — Chet")
+    parser = argparse.ArgumentParser(description="SFS-OS Seed Agent — Nori")
     parser.add_argument("--mode", choices=["business", "personal", "both"], default="both",
                         help="Which brief to generate (default: both)")
     args = parser.parse_args()
 
     print("=" * 60)
-    print("SFS-OS — Chet | NEO Gents Consultancy")
+    print("SFS-OS — Nori | NEO Gents Consultancy")
     print(f"Run time: {datetime.now().strftime('%Y-%m-%d %H:%M')}")
     print("=" * 60)
 
@@ -329,10 +333,16 @@ def main():
     try:
         client = get_client()
     except EnvironmentError as e:
-        print(f"\n[chet] ERROR: {e}")
+        print(f"\n[nori] ERROR: {e}")
         sys.exit(1)
 
+    # Initialize database (creates tables if they don't exist)
+    init_db()
+
     emit_event("plan", "active", config)
+
+    # Route any files dropped into data/inbox/ before scanning
+    classify_inbox(BASE_DIR, client)
 
     biz_manifest = scan(str(_data_root(config) / "business"))
     per_manifest  = scan(str(_data_root(config) / "personal"))
@@ -345,8 +355,18 @@ def main():
         all_results.extend(biz_results)
         brief = write_business_dashboard(biz_results, config, biz_skipped)
         path = save_brief(brief, "business")
-        print(f"\n[chet] Business dashboard saved: {path}")
+        print(f"\n[nori] Business dashboard saved: {path}")
         post_dashboard(brief, config)
+        emit_event("dashboard", "done", config, artifact_ref=str(path))
+
+        # CISO security brief — business track only
+        print("  [ciso] Running security posture scan...")
+        sec_result = ciso_agent.run(biz_manifest, client, config)
+        all_results.append(sec_result)
+        _log_result(sec_result)
+        sec_brief = write_security_brief([sec_result], config)
+        path = save_brief(sec_brief, "security")
+        print(f"[nori] Security brief saved: {path}")
         emit_event("dashboard", "done", config, artifact_ref=str(path))
 
     if args.mode in ("personal", "both"):
@@ -354,15 +374,15 @@ def main():
         all_results.extend(per_results)
         brief = write_personal_brief(per_results, config, per_skipped)
         path = save_brief(brief, "personal")
-        print(f"[chet] Personal brief saved: {path}")
+        print(f"[nori] Personal brief saved: {path}")
         emit_event("dashboard", "done", config, artifact_ref=str(path))
 
     update_memory(all_results, config)
 
     successes = sum(1 for r in all_results if r.success)
     failures  = sum(1 for r in all_results if not r.success)
-    print(f"\n[chet] Done. {successes} agents OK, {failures} failed.")
-    print(f"[chet] Next step: open briefs/{_date_slug()}-*.md and review.")
+    print(f"\n[nori] Done. {successes} agents OK, {failures} failed.")
+    print(f"[nori] Next step: open briefs/{_date_slug()}-*.md and review.")
     print("=" * 60)
 
 

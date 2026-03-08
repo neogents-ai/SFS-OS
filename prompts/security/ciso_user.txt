@@ -1,0 +1,37 @@
+## NEO Gents Tech Stack
+{config_block}
+
+## Open Posture Items (carry-forward from previous runs)
+{open_items_block}
+
+## Data Files Available This Run
+{manifest_block}
+
+## Your Task
+Assess the current security posture of NEO Gents based on the stack above.
+Focus on what is observable and specific — no generic advice.
+Prioritize findings that directly impact the business or client data.
+
+Respond ONLY with valid JSON in this exact schema:
+
+{{
+  "overall_risk_level": "critical|high|medium|low",
+  "findings": [
+    {{
+      "domain": "cloud|network|iam|appsec|ai|endpoint|data|governance",
+      "agent": "cloud-engineer|network-engineer|iam-engineer|soc-analyst|appsec-engineer|ai-security|sysadmin|dba|devops-engineer|grc-analyst",
+      "title": "short finding title (one line)",
+      "detail": "what is at risk and recommended fix",
+      "severity": "critical|high|medium|low|info"
+    }}
+  ],
+  "top_3_priorities": [
+    "priority 1 — who owns it",
+    "priority 2 — who owns it",
+    "priority 3 — who owns it"
+  ],
+  "compliance_gaps": [
+    "NIST CSF gap or SOC2 gap if any"
+  ],
+  "summary": "2-3 sentence executive summary of the overall security posture"
+}}

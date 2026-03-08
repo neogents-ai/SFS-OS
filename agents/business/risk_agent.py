@@ -1,7 +1,7 @@
 """
 Risk Agent
 Synthesizes all available data and identifies the top risk or blind spot.
-Always runs — this is Chet's most important output.
+Always runs — this is Nori's most important output.
 """
 import json
 import os

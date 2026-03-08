@@ -29,7 +29,7 @@ def write_business_dashboard(results: List[AgentResult], config: dict, skipped: 
     milestone = config["milestone"]
 
     lines.append(f"# NEO Gents Weekly Business Dashboard")
-    lines.append(f"**{nickname} | Week of {_date_slug()}** | Prepared by Chet\n")
+    lines.append(f"**{nickname} | Week of {_date_slug()}** | Prepared by Nori\n")
     lines.append("---\n")
 
     # --- Section 1: Milestone ---
@@ -221,6 +221,78 @@ def write_personal_brief(results: List[AgentResult], config: dict, skipped: List
         lines.append(f"---\n*Sections skipped: {', '.join(skipped)}*")
     lines.append(f"*Generated: {_ts()} | SFS-OS v0*")
 
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# Security Posture Brief
+# ---------------------------------------------------------------------------
+
+def write_security_brief(results: List[AgentResult], config: dict) -> str:
+    lines = []
+    nickname = config["client"]["nickname"]
+
+    lines.append("# NEO Gents Security Posture Report")
+    lines.append(f"**{nickname} | Week of {_date_slug()}** | Prepared by CISO\n")
+    lines.append("---\n")
+
+    sec = _get(results, "security")
+
+    if not sec:
+        lines.append("Security agent did not run or returned no findings.")
+        lines.append(f"\n*Generated: {_ts()} | SFS-OS v0*")
+        return "\n".join(lines)
+
+    f = sec.findings
+    risk_level = f.get("overall_risk_level", "unknown").upper()
+    summary_counts = f.get("posture_summary", {})
+
+    # --- Executive Summary ---
+    lines.append("## Executive Summary")
+    lines.append(f"**Overall Risk Level: {risk_level}**")
+    if summary_counts:
+        total = summary_counts.get("total_open", 0)
+        lines.append(
+            f"Open findings: {total} total — "
+            f"{summary_counts.get('critical', 0)} critical, "
+            f"{summary_counts.get('high', 0)} high, "
+            f"{summary_counts.get('medium', 0)} medium, "
+            f"{summary_counts.get('low', 0)} low"
+        )
+    if f.get("summary"):
+        lines.append(f"\n{f['summary']}")
+    lines.append("")
+
+    # --- Top 3 Priorities ---
+    lines.append("## Top 3 Priorities")
+    for i, p in enumerate(f.get("top_3_priorities", [])[:3], 1):
+        lines.append(f"{i}. {p}")
+    lines.append("")
+
+    # --- Findings by Severity ---
+    findings = f.get("findings", [])
+    severity_order = ["critical", "high", "medium", "low", "info"]
+    for sev in severity_order:
+        sev_findings = [x for x in findings if x.get("severity") == sev]
+        if not sev_findings:
+            continue
+        lines.append(f"## {sev.upper()} Findings")
+        for item in sev_findings:
+            agent = item.get("agent", "?")
+            domain = item.get("domain", "?")
+            lines.append(f"**[{domain}/{agent}] {item.get('title', '')}**")
+            lines.append(f"{item.get('detail', '')}")
+            lines.append("")
+
+    # --- Compliance Gaps ---
+    gaps = f.get("compliance_gaps", [])
+    if gaps:
+        lines.append("## Compliance Gaps")
+        for g in gaps:
+            lines.append(f"- {g}")
+        lines.append("")
+
+    lines.append(f"*Generated: {_ts()} | SFS-OS v0*")
     return "\n".join(lines)
 
 

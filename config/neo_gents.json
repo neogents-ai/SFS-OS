@@ -1,6 +1,5 @@
 {
-  "_comment": "NEO Gents SFS-OS config. Edit this file — no code changes needed. No secrets here.",
-
+  "_comment": "NEO Gents SFS-OS config. Edit this file \u2014 no code changes needed. No secrets here.",
   "client": {
     "name": "Darion Jefferson",
     "nickname": "Coach Berry",
@@ -9,7 +8,6 @@
     "city": "Oakland, CA",
     "mission": "We install AI systems that stop time and money leaks for the people Silicon Valley overlooks."
   },
-
   "milestone": {
     "current_level": 1,
     "current_level_name": "Founder Mode",
@@ -17,12 +15,11 @@
     "next_unlock": "First paid client at $999+",
     "next_csuite_hire": "Revenue Team Lead (unlocks at Level 2)"
   },
-
   "team": {
     "members": [
       {
-        "id": "chet",
-        "name": "Chet",
+        "id": "nori",
+        "name": "Nori",
         "role": "COO / Chief of Staff",
         "team": "Executive",
         "status": "active",
@@ -46,15 +43,22 @@
       }
     ]
   },
-
   "family": {
     "members": [
-      {"name": "Darion", "generation": "self"},
-      {"name": "FILL_IN_CHILD_NAME", "generation": "child"},
-      {"name": "FILL_IN_MOTHER_NAME", "generation": "parent"}
+      {
+        "name": "Darion",
+        "generation": "self"
+      },
+      {
+        "name": "FILL_IN_CHILD_NAME",
+        "generation": "child"
+      },
+      {
+        "name": "FILL_IN_MOTHER_NAME",
+        "generation": "parent"
+      }
     ]
   },
-
   "business": {
     "active_offers": [
       "$999 AI Agent Build",
@@ -62,29 +66,69 @@
       "$49/mo SoulFood OS"
     ],
     "target_clients": "Black male entrepreneurs, everyday families, students, seniors",
-    "content_platforms": ["Instagram", "LinkedIn"],
+    "content_platforms": [
+      "Instagram",
+      "LinkedIn"
+    ],
     "community_size": 80
   },
-
   "model": {
     "routing": "qwen/qwen-2.5-72b-instruct",
     "analysis": "anthropic/claude-sonnet-4-6",
     "vision": "google/gemini-2.0-flash-001",
+    "ciso": "qwen/qwen-2.5-72b-instruct",
+    "ciso_fast": "google/gemini-2.0-flash-001",
+    "ciso_critical": "anthropic/claude-opus-4-6",
+    "meter": "qwen/qwen-2.5-72b-instruct",
     "temperature": 0.3,
     "max_tokens": 1500
   },
-
-  "persona": "chet",
+  "gemini": {
+    "_comment": "Direct Gemini API \u2014 3 keys = 3x free tier (1,500 img req/day). Rotation: fallback on quota error.",
+    "model": "gemini-2.0-flash-001",
+    "rotation": "fallback",
+    "keys_env": [
+      "GEMINI_API_KEY_1",
+      "GEMINI_API_KEY_2",
+      "GEMINI_API_KEY_3"
+    ]
+  },
+  "persona": "nori",
   "hq_name": "SFS OS",
-
+  "_persona_config": {
+    "_comment": "Controls which tracks/agents each persona sees. top_agent_title is the COO-equivalent role name.",
+    "family_cfo": {
+      "top_agent_title": "CFO",
+      "tracks": [
+        "personal",
+        "family",
+        "security_family",
+        "it_home"
+      ]
+    },
+    "life_advisor": {
+      "top_agent_title": "Mentor",
+      "tracks": [
+        "personal",
+        "security_student",
+        "it_home"
+      ]
+    },
+    "nori": {
+      "top_agent_title": "COO",
+      "tracks": [
+        "business",
+        "security_business",
+        "it"
+      ]
+    }
+  },
   "programs": [],
-
   "discord": {
     "enabled": false,
     "operations_channel": "#operations",
     "tag_coach_berry": true
   },
-
   "email": {
     "enabled": false,
     "to": "",

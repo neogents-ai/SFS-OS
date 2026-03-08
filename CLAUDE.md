@@ -1,6 +1,6 @@
 # SFS-OS — Claude Code Context
 # SoulFood Sushi OS | NEO Gents Consultancy
-# Nori Maki is the mascot. Chet is the seed agent persona for business mode.
+# Nori Maki is the mascot. Nori is the seed agent persona for business mode.
 
 ## What this repo is
 SoulFood Sushi OS is NEO Gents' life audit operating system for Foundational Black Americans.
@@ -8,7 +8,7 @@ One seed agent (Nori Maki) scans a project folder, dispatches domain agents, and
 - Weekly Business Dashboard (Monday 8am Pacific)
 - Life Audit Brief (Sunday 8pm Pacific)
 
-Mascot: Nori Maki — Matrix meets Wakanda. Three modes: Chet (business), Family CFO (parent), Life Advisor (student).
+Mascot: Nori Maki — Matrix meets Wakanda. Three modes: Nori (business), Family CFO (parent), Life Advisor (student).
 
 ## Stack
 - Python 3.11+
@@ -34,7 +34,7 @@ programs/                       ← plug-in life programs (no Python required)
 programs/PROGRAM_TEMPLATE/      ← copy this to add a new program
 mascots/nori_maki.md            ← Nori Maki character bible + animation states
 config/neo_gents.json           ← client profile, persona, programs, model config
-memory/chet-memory.md           ← seed agent reads/updates this each run (gitignored)
+memory/nori-memory.md           ← seed agent reads/updates this each run (gitignored)
 data/business/                  ← DROP business data files here (gitignored)
 data/personal/                  ← DROP personal data files here (gitignored)
 briefs/                         ← auto-generated output (gitignored)
@@ -55,7 +55,7 @@ Files starting with _ or . are ignored (use for scratch/temp files).
 The OS has three personas — all embodied by Nori Maki.
 Edit one line in config/neo_gents.json:
 ```json
-"persona": "chet"          // business owner — COO mode
+"persona": "nori"          // business owner — COO mode
 "persona": "family_cfo"    // parent — Family CFO mode
 "persona": "life_advisor"  // student — Life Advisor mode
 ```
@@ -74,7 +74,7 @@ See programs/README.md for full docs.
 ## How to edit prompts without touching Python
 All domain logic lives in prompts/*.txt files.
 Edit prompts/personal/money_system.txt to change what Claude looks for in bank data.
-Edit prompts/business/risk_system.txt to change how Chet frames risk.
+Edit prompts/business/risk_system.txt to change how Nori frames risk.
 No code changes needed. Just edit the txt file and re-run seed.py.
 
 ## How to add a new domain agent (requires Python)
@@ -102,5 +102,5 @@ Edit config/neo_gents.json to change models:
 - model.vision:   Gemini model for images/video (default: google/gemini-2.0-flash-001, v1 only)
 
 ## Reference
-Full Chet operating manual: /Users/NPC/Desktop/NEO Gents/CLAUDE.md (v1.1)
+Full Nori operating manual: /Users/NPC/Desktop/NEO Gents/CLAUDE.md (v1.1)
 Nori Maki character bible: mascots/nori_maki.md
