@@ -71,7 +71,7 @@ def load_config() -> dict:
 
 def load_persona(config: dict) -> tuple[str, str]:
     """Return (persona_id, system_prompt_text) for the configured persona."""
-    persona_id = config.get("persona", "chet")
+    persona_id = config.get("persona", "nori")
     persona_path = BASE_DIR / "prompts" / "personas" / f"{persona_id}.txt"
     if not persona_path.exists():
         print(f"  [nori] WARNING: persona file not found: {persona_path}. Falling back to nori.")
@@ -166,9 +166,9 @@ def emit_event(activity_type: str, status: str, config: dict, artifact_ref: str 
     log_path = BASE_DIR / "logs" / "events.jsonl"
     log_path.parent.mkdir(exist_ok=True)
     event = {
-        "agent_id": config.get("persona", "chet"),
+        "agent_id": config.get("persona", "nori"),
         "parent_agent_id": None,
-        "role": config.get("persona", "chet"),
+        "role": config.get("persona", "nori"),
         "task_id": f"nori_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
         "activity_type": activity_type,
         "artifact_ref": artifact_ref,

@@ -128,7 +128,7 @@ knowledge/
 - [ ] `programs/youth_track/` — core program
   - [ ] `personas/life_advisor.txt` — speaks TO the young person directly
   - [ ] `personas/family_cfo.txt` — speaks to the PARENT about their child
-  - [ ] `personas/chet.txt` — speaks to the BUSINESS OWNER about serving youth + personal wellbeing
+  - [ ] `personas/nori.txt` — speaks to the BUSINESS OWNER about serving youth + personal wellbeing
 - [ ] Topics: credit building, compound interest, goal-setting, emotional regulation
 - [ ] Topics: school-to-work pipeline, financial literacy milestones
 - [ ] Cross-referenced with school_to_prison + homeschooling history domains
@@ -157,7 +157,7 @@ knowledge/
 
 | Persona | Mode | Who it serves |
 |---------|------|---------------|
-| `chet` | Business | Founder/operator — COO energy |
+| `nori` | Business | Founder/operator — COO energy |
 | `family_cfo` | Personal | Parent — household strategist |
 | `life_advisor` | Personal | Student / young person — first moves |
 
@@ -178,7 +178,7 @@ knowledge/
 "business"       — active offers, target clients, community size
 "health"         — blood_type, children blood types
 "astrology"      — birth_date, birth_time, birth_city, current_city
-"persona"        — chet | family_cfo | life_advisor
+"persona"        — nori | family_cfo | life_advisor
 "hq_name"        — Desktop folder name (your HQ)
 "wisdom"         — enabled flags for figures/history/law/astrology/wellness
 "programs"       — array of active plug-in programs

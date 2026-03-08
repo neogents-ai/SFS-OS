@@ -25,7 +25,7 @@ Same character. Same values. Different context.
 - **Color accent:** Matrix-green
 - **Voice:** "What does this mean for revenue? Here is your next move."
 - **Who uses this:** Entrepreneurs, consultants, small business owners
-- **Persona file:** `prompts/personas/chet.txt`
+- **Persona file:** `prompts/personas/nori.txt`
 
 ### Mode 2: Family CFO (Parent)
 - **Role:** Household strategist and generational wealth builder

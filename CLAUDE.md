@@ -8,7 +8,7 @@ One seed agent (Nori Maki) scans a project folder, dispatches domain agents, and
 - Weekly Business Dashboard (Monday 8am Pacific)
 - Life Audit Brief (Sunday 8pm Pacific)
 
-Mascot: Nori Maki — Matrix meets Wakanda. Three modes: Nori (business), Family CFO (parent), Life Advisor (student).
+Mascot: Nori Maki — Matrix meets Wakanda. Three modes: Nori (business), Family CFO (parents, seniors 55+, everyday people), Mentor (student).
 
 ## Stack
 - Python 3.11+
@@ -26,7 +26,7 @@ lib/client.py                   ← OpenRouter/OpenClaw client factory
 lib/data_scanner.py             ← scans data/ → manifest dict
 lib/brief_writer.py             ← JSON findings → markdown output
 lib/discord_stub.py             ← disabled Discord poster (v0)
-prompts/chet_system.txt         ← legacy (replaced by prompts/personas/)
+prompts/nori_system.txt         ← legacy (replaced by prompts/personas/)
 prompts/personas/               ← Nori Maki persona system prompts (3 modes)
 prompts/business/               ← business domain system + user prompts
 prompts/personal/               ← personal domain system + user prompts
@@ -56,8 +56,8 @@ The OS has three personas — all embodied by Nori Maki.
 Edit one line in config/neo_gents.json:
 ```json
 "persona": "nori"          // business owner — COO mode
-"persona": "family_cfo"    // parent — Family CFO mode
-"persona": "life_advisor"  // student — Life Advisor mode
+"persona": "family_cfo"    // parents, seniors (55+), everyday people — Family CFO mode
+"persona": "mentor"  // student — Life Advisor mode
 ```
 Each persona loads a different system prompt from prompts/personas/.
 Agent registry and brief format stay the same.
@@ -100,6 +100,29 @@ Edit config/neo_gents.json to change models:
 - model.analysis: Claude model for strategic work (default: anthropic/claude-sonnet-4-6)
 - model.routing:  Qwen model for routing/summaries (default: qwen/qwen-2.5-72b-instruct)
 - model.vision:   Gemini model for images/video (default: google/gemini-2.0-flash-001, v1 only)
+
+## Model routing priority (lib/free_router.py)
+All agents should call lib/free_router instead of lib/client directly to minimize API spend.
+Priority chain — cheapest first:
+
+| Layer | Model | Use |
+|---|---|---|
+| 1 | Ollama / mistral (local VPS) | Agent-to-agent comms — `call_agent()` |
+| 2 | OpenRouter :free (Llama, Mistral, Gemma, DeepSeek) | Task execution — `call_free()` |
+| 3 | Qwen 2.5 72B (paid OpenRouter) | Routing/summaries fallback |
+| 4 | Grok 2 (xAI, 2M token window) | Long-context fallback — add GROK_API_KEY |
+| 5 | Gemini Flash (AI Studio, 3-key rotation) | Vision/analysis fallback — add GEMINI_API_KEY_1/2/3 |
+| 6 | Claude Sonnet (paid OpenRouter) | Last resort, critical tasks only — `call_critical()` |
+
+Quick reference:
+```python
+from lib.free_router import call_agent, call_free, call_free_analysis, call_critical
+
+call_agent("message")                        # agent comms — Ollama first
+call_free("prompt", task_type="routing")     # fast tasks — free models first
+call_free_analysis("question", context="")  # analysis — smarter free models first
+call_critical("prompt")                      # complex briefs/plans — Sonnet directly
+```
 
 ## Reference
 Full Nori operating manual: /Users/NPC/Desktop/NEO Gents/CLAUDE.md (v1.1)

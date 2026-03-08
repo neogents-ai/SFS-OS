@@ -143,7 +143,7 @@ docs/supporter-form.html   ← Founding Supporter sign-up
 Edit one line in `config/neo_gents.json`:
 
 ```json
-"persona": "chet"         // business owner / COO
+"persona": "nori"         // business owner / COO
 "persona": "family_cfo"   // parent / household finance
 "persona": "life_advisor" // student / mentor mode
 ```

@@ -2,7 +2,7 @@
 data/
 briefs/
 logs/
-memory/chet-memory.md
+memory/nori-memory.md
 __pycache__/
 *.pyc
 *.pyo
