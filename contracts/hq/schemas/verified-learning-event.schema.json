@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.neogents.ai/sfs-os/hq/v1/verified-learning-event.schema.json",
+  "title": "VerifiedLearningEvent",
+  "description": "A Moodle-owned formal activity/evidence record that the SFS backend may evaluate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "learner_ref",
+    "gate_id",
+    "moodle_activity_ref",
+    "evidence_ref",
+    "competency_refs",
+    "outcome",
+    "occurred_at",
+    "verified_at",
+    "verified_by",
+    "record_system",
+    "authorizes_progression"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "pattern": "^learning_event_[A-Za-z0-9_-]+$" },
+    "learner_ref": { "type": "string", "pattern": "^learner_[A-Za-z0-9_-]+$" },
+    "gate_id": { "$ref": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-id.schema.json" },
+    "moodle_activity_ref": { "type": "string", "pattern": "^moodle_activity_[A-Za-z0-9_-]+$" },
+    "evidence_ref": { "type": "string", "pattern": "^evidence_[A-Za-z0-9_-]+$" },
+    "competency_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^competency_[A-Za-z0-9_-]+$" }
+    },
+    "outcome": { "type": "string", "enum": ["completed", "passed", "needs_revision"] },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "verified_at": { "type": "string", "format": "date-time" },
+    "verified_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actor_type", "actor_ref"],
+      "properties": {
+        "actor_type": { "type": "string", "enum": ["moodle_rule", "human_coach"] },
+        "actor_ref": { "type": "string", "pattern": "^(moodle_rule|coach)_[A-Za-z0-9_-]+$" }
+      }
+    },
+    "record_system": { "const": "moodle" },
+    "authorizes_progression": {
+      "const": false,
+      "description": "The event supplies evidence; only the Python SFS backend authorizes progression."
+    }
+  }
+}

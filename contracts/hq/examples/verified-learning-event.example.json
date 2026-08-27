@@ -1,0 +1,17 @@
+{
+  "event_id": "learning_event_example_STUDY_01",
+  "learner_ref": "learner_example_7FX2Q",
+  "gate_id": "study_hall",
+  "moodle_activity_ref": "moodle_activity_example_ARCHIVE_01",
+  "evidence_ref": "evidence_example_MOODLE_01",
+  "competency_refs": ["competency_example_RESEARCH_01"],
+  "outcome": "completed",
+  "occurred_at": "2026-08-25T15:00:00Z",
+  "verified_at": "2026-08-25T15:28:00Z",
+  "verified_by": {
+    "actor_type": "human_coach",
+    "actor_ref": "coach_example_REVIEWER_01"
+  },
+  "record_system": "moodle",
+  "authorizes_progression": false
+}

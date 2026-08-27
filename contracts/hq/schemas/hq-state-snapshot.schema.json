@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.neogents.ai/sfs-os/hq/v1/hq-state-snapshot.schema.json",
+  "title": "HQStateSnapshot",
+  "description": "An immutable backend-derived view rendered by the Godot HQ client.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "learner_ref",
+    "age_band",
+    "generated_at",
+    "authoritative_source",
+    "gate_sequence",
+    "gate_progress",
+    "total_xp",
+    "rank",
+    "eligibility"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^snapshot_[A-Za-z0-9_-]+$"
+    },
+    "learner_ref": {
+      "type": "string",
+      "pattern": "^learner_[A-Za-z0-9_-]+$"
+    },
+    "age_band": {
+      "type": "string",
+      "enum": ["7-9", "10-12", "13-15", "16-17"]
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "authoritative_source": { "const": "sfs_python_backend" },
+    "gate_sequence": {
+      "type": "array",
+      "prefixItems": [
+        { "const": "study_hall" },
+        { "const": "holistic" },
+        { "const": "business" },
+        { "const": "streaming_tech" },
+        { "const": "esports" },
+        { "const": "reflection" }
+      ],
+      "items": false,
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "gate_progress": {
+      "type": "array",
+      "prefixItems": [
+        { "allOf": [{ "$ref": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-progress.schema.json" }, { "properties": { "gate_id": { "const": "study_hall" } } }] },
+        { "allOf": [{ "$ref": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-progress.schema.json" }, { "properties": { "gate_id": { "const": "holistic" } } }] },
+        { "allOf": [{ "$ref": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-progress.schema.json" }, { "properties": { "gate_id": { "const": "business" } } }] },
+        { "allOf": [{ "$ref": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-progress.schema.json" }, { "properties": { "gate_id": { "const": "streaming_tech" } } }] },
+        { "allOf": [{ "$ref": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-progress.schema.json" }, { "properties": { "gate_id": { "const": "esports" } } }] },
+        { "allOf": [{ "$ref": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-progress.schema.json" }, { "properties": { "gate_id": { "const": "reflection" } } }] }
+      ],
+      "items": false,
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "total_xp": { "type": "integer", "minimum": 0 },
+    "rank": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eligible_for_next_gate", "reason_codes"],
+      "properties": {
+        "eligible_for_next_gate": { "type": "boolean" },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["route_complete", "current_gate_incomplete", "verification_pending", "support_required", "authorized"]
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

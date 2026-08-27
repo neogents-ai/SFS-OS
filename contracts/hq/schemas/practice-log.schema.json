@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.neogents.ai/sfs-os/hq/v1/practice-log.schema.json",
+  "title": "PracticeLog",
+  "description": "A non-authoritative practice record submitted for backend review.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "practice_log_id",
+    "learner_ref",
+    "gate_id",
+    "practice_type",
+    "duration_minutes",
+    "competency_refs",
+    "evidence_refs",
+    "occurred_at",
+    "coach_review_state",
+    "authorizes_completion"
+  ],
+  "properties": {
+    "practice_log_id": { "type": "string", "pattern": "^practice_[A-Za-z0-9_-]+$" },
+    "learner_ref": { "type": "string", "pattern": "^learner_[A-Za-z0-9_-]+$" },
+    "gate_id": { "$ref": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-id.schema.json" },
+    "practice_type": {
+      "type": "string",
+      "enum": ["guided_drill", "creator_rehearsal", "team_practice", "reflection_exercise", "wellbeing_routine"]
+    },
+    "duration_minutes": { "type": "integer", "minimum": 1, "maximum": 240 },
+    "competency_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^competency_[A-Za-z0-9_-]+$" }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^evidence_[A-Za-z0-9_-]+$" }
+    },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "coach_review_state": { "type": "string", "enum": ["not_required", "pending", "reviewed", "support_requested"] },
+    "authorizes_completion": {
+      "const": false,
+      "description": "Practice can inform review but cannot clear a gate."
+    }
+  }
+}

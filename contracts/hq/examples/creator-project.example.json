@@ -1,0 +1,27 @@
+{
+  "project_id": "creator_project_example_IRL_SAFETY_01",
+  "learner_ref": "learner_example_7FX2Q",
+  "gate_id": "streaming_tech",
+  "wing": "safe_irl_streaming",
+  "title": "Location-Safe Community Showcase Rehearsal",
+  "mission_brief": "Rehearse a delayed, moderator-controlled creator segment using a non-identifying practice set.",
+  "project_status": "planning",
+  "artifact_refs": ["artifact_example_RUN_OF_SHOW_01"],
+  "is_irl_stream": true,
+  "safety_controls": {
+    "parent_or_coach_approval_ref": "safety_approval_example_SESSION_01",
+    "privacy_settings_approved": true,
+    "consent_controls_enabled": true,
+    "moderation_controls_enabled": true,
+    "location_geolocation_protection_enabled": true,
+    "prohibited_live_disclosures": [
+      "home",
+      "school",
+      "routines",
+      "private_documents",
+      "unapproved_people"
+    ],
+    "emergency_stop_enabled": true
+  },
+  "authorizes_progression": false
+}

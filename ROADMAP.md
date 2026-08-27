@@ -29,6 +29,56 @@ Grounded in the Black Panther Party 10-Point Program (1966) as the moral operati
 
 ---
 
+## COMP HQ — Approved Direction
+
+> Canonical product target: a **Windows-first Godot HQ for ages 7–17**. The checklist distinguishes written contracts from running software. A checked documentation item does not mean runtime behavior exists.
+
+### Product Baseline
+
+- [x] Canonical behavior and authority rules documented in `docs/HQ_BEHAVIOR_COMP.md`
+- [x] Draft 2020-12 JSON Schemas and synthetic examples added under `contracts/hq/`
+- [ ] Godot HQ Atrium and six-gate navigation implemented and Windows-verified
+- [ ] Authentication, parent/coach consent, learner privacy controls, and production infrastructure implemented
+
+### Authoritative Daily Route
+
+All transitions are planned to be server-authorized in this exact order:
+
+1. [ ] Study Hall
+2. [ ] Holistic Dojo
+3. [ ] Ownership & Business Lab
+4. [ ] Streaming/Tech Studio
+5. [ ] Esports Arena
+6. [ ] Reflection Garden
+
+Optional mastery remains a separate flag and never becomes a gate status or an extra gate. Bushido EQ is a cross-cutting curriculum vertical, not a seventh daily gate.
+
+### Authority and Integration Boundaries
+
+- [ ] Python SFS backend enforces gate transitions and is the sole authority for XP, rank, and eligibility
+- [ ] Moodle integration records formal activities and evidence
+- [ ] Godot becomes the only authoritative HQ client and renders backend-derived state
+- [ ] Notion workflow supports human-approved curriculum changes and audits
+- [ ] NORI, MAKI, and MAC coaching is constrained from gate authorization and high-stakes decisions
+- [ ] Minor-safe IRL streaming controls, approvals, moderation, location protection, and emergency stop are implemented and verified
+
+### Streaming/Tech Studio
+
+- [ ] Creator missions cover Streaming Fundamentals, Content Creation, Live Production, safe IRL Streaming, Creator Operations, Technology Foundations, Networks and Cloud, Cyber Defense, and AI Production
+- [ ] IT, network, cyber, and AI learning stays inside creator-production missions rather than becoming additional gates
+
+### Explicit Non-Claims for This Documentation Pass
+
+- [x] Planned contracts are labeled separately from implemented runtime behavior
+- [ ] Godot scenes or Windows game build delivered
+- [ ] Moodle service or evidence synchronization delivered
+- [ ] Production authentication, child accounts, or live infrastructure delivered
+- [ ] Other district branches updated (intentionally deferred; this pass changes only `game/hq-command-center`)
+
+The older `Web dashboard UI` roadmap item remains legacy/adjacent OS context. It is not the canonical SoulFood Sushi HQ client.
+
+---
+
 ## Architecture: Two Types of Intelligence
 
 ### Type 1 — Agents (run weekly, produce brief sections)

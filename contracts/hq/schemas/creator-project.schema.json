@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.neogents.ai/sfs-os/hq/v1/creator-project.schema.json",
+  "title": "CreatorProject",
+  "description": "A creator-production-first Streaming/Tech Studio project with conditional minor safety controls.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_id",
+    "learner_ref",
+    "gate_id",
+    "wing",
+    "title",
+    "mission_brief",
+    "project_status",
+    "artifact_refs",
+    "is_irl_stream",
+    "safety_controls",
+    "authorizes_progression"
+  ],
+  "properties": {
+    "project_id": { "type": "string", "pattern": "^creator_project_[A-Za-z0-9_-]+$" },
+    "learner_ref": { "type": "string", "pattern": "^learner_[A-Za-z0-9_-]+$" },
+    "gate_id": { "const": "streaming_tech" },
+    "wing": {
+      "type": "string",
+      "enum": [
+        "streaming_fundamentals",
+        "content_creation",
+        "live_production",
+        "safe_irl_streaming",
+        "creator_operations",
+        "technology_foundations",
+        "networks_and_cloud",
+        "cyber_defense",
+        "ai_production"
+      ]
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "mission_brief": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "project_status": { "type": "string", "enum": ["planning", "production", "submitted", "reviewed"] },
+    "artifact_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^artifact_[A-Za-z0-9_-]+$" }
+    },
+    "is_irl_stream": { "type": "boolean" },
+    "safety_controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parent_or_coach_approval_ref",
+        "privacy_settings_approved",
+        "consent_controls_enabled",
+        "moderation_controls_enabled",
+        "location_geolocation_protection_enabled",
+        "prohibited_live_disclosures",
+        "emergency_stop_enabled"
+      ],
+      "properties": {
+        "parent_or_coach_approval_ref": {
+          "type": ["string", "null"],
+          "pattern": "^safety_approval_[A-Za-z0-9_-]+$"
+        },
+        "privacy_settings_approved": { "type": "boolean" },
+        "consent_controls_enabled": { "type": "boolean" },
+        "moderation_controls_enabled": { "type": "boolean" },
+        "location_geolocation_protection_enabled": { "type": "boolean" },
+        "prohibited_live_disclosures": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["home", "school", "routines", "private_documents", "unapproved_people"]
+          }
+        },
+        "emergency_stop_enabled": { "type": "boolean" }
+      }
+    },
+    "authorizes_progression": { "const": false }
+  },
+  "allOf": [
+    {
+      "if": {
+        "anyOf": [
+          { "properties": { "wing": { "const": "safe_irl_streaming" } }, "required": ["wing"] },
+          { "properties": { "is_irl_stream": { "const": true } }, "required": ["is_irl_stream"] }
+        ]
+      },
+      "then": {
+        "properties": {
+          "is_irl_stream": { "const": true },
+          "safety_controls": {
+            "properties": {
+              "parent_or_coach_approval_ref": { "type": "string" },
+              "privacy_settings_approved": { "const": true },
+              "consent_controls_enabled": { "const": true },
+              "moderation_controls_enabled": { "const": true },
+              "location_geolocation_protection_enabled": { "const": true },
+              "prohibited_live_disclosures": {
+                "allOf": [
+                  { "contains": { "const": "home" } },
+                  { "contains": { "const": "school" } },
+                  { "contains": { "const": "routines" } },
+                  { "contains": { "const": "private_documents" } },
+                  { "contains": { "const": "unapproved_people" } }
+                ]
+              },
+              "emergency_stop_enabled": { "const": true }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

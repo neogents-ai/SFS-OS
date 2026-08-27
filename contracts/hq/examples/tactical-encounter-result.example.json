@@ -1,0 +1,12 @@
+{
+  "encounter_id": "encounter_example_TEAM_01",
+  "learner_ref": "learner_example_7FX2Q",
+  "gate_id": "esports",
+  "result": "deescalated",
+  "teamwork_observations": ["clear_communication", "safe_pause", "peer_support"],
+  "bushido_eq_competencies": ["self_regulation", "empathy", "community_care"],
+  "evidence_refs": ["evidence_example_ENCOUNTER_01"],
+  "coach_review_state": "pending",
+  "occurred_at": "2026-08-25T18:30:00Z",
+  "authorizes_progression": false
+}

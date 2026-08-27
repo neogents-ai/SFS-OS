@@ -1,0 +1,50 @@
+{
+  "proposal_id": "curriculum_proposal_example_SAFE_IRL_01",
+  "detected_gap": {
+    "statement": "The creator mission needs a clearer emergency-stop rehearsal before any approved IRL production exercise.",
+    "detected_at": "2026-08-25T19:00:00Z",
+    "detection_method": "ai_assisted_review"
+  },
+  "supporting_sources": [
+    {
+      "source_ref": "source_example_SAFETY_BRIEF_01",
+      "title": "Synthetic creator safety review source",
+      "uri": "https://example.invalid/source/creator-safety-brief",
+      "accessed_at": "2026-08-25T18:45:00Z"
+    }
+  ],
+  "affected_band": {
+    "age_bands": ["10-12", "13-15", "16-17"],
+    "competency_band_refs": ["competency_band_example_CREATOR_SAFETY_01"]
+  },
+  "recommendation": {
+    "statement": "Add a reviewed emergency-stop rehearsal and adult confirmation step to the safe IRL Streaming wing.",
+    "affected_gate_ids": ["streaming_tech"],
+    "streaming_tech_wings": ["safe_irl_streaming"]
+  },
+  "risk": {
+    "level": "high",
+    "description": "An incomplete stop workflow could expose a minor or identifying context during a live session.",
+    "safeguards": [
+      "Keep the curriculum unpublished until manual human approval.",
+      "Require a non-broadcast rehearsal and documented adult review."
+    ]
+  },
+  "approval_state": "under_review",
+  "manual_human_approval": false,
+  "reviewer": {
+    "actor_type": "human",
+    "reviewer_ref": "reviewer_example_CURRICULUM_01"
+  },
+  "drafted_by": "ai",
+  "audit_timestamps": {
+    "created_at": "2026-08-25T19:05:00Z",
+    "updated_at": "2026-08-25T19:10:00Z",
+    "reviewed_at": null
+  },
+  "publication": {
+    "status": "not_published",
+    "human_publisher_ref": null,
+    "published_at": null
+  }
+}

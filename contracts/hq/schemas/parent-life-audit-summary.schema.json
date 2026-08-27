@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.neogents.ai/sfs-os/hq/v1/parent-life-audit-summary.schema.json",
+  "title": "ParentLifeAuditSummary",
+  "description": "A minimized parent/guardian-facing summary of approved data, not a high-stakes decision record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary_id",
+    "learner_ref",
+    "parent_guardian_ref",
+    "period_start",
+    "period_end",
+    "gate_overview",
+    "strength_codes",
+    "support_area_codes",
+    "approved_source_refs",
+    "generated_at",
+    "review_state",
+    "contains_raw_sensitive_data",
+    "authorizes_high_stakes_decisions"
+  ],
+  "properties": {
+    "summary_id": { "type": "string", "pattern": "^parent_summary_[A-Za-z0-9_-]+$" },
+    "learner_ref": { "type": "string", "pattern": "^learner_[A-Za-z0-9_-]+$" },
+    "parent_guardian_ref": { "type": "string", "pattern": "^guardian_[A-Za-z0-9_-]+$" },
+    "period_start": { "type": "string", "format": "date" },
+    "period_end": { "type": "string", "format": "date" },
+    "gate_overview": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gate_id", "status", "optional_mastery"],
+        "properties": {
+          "gate_id": { "$ref": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-id.schema.json" },
+          "status": { "$ref": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-status.schema.json" },
+          "optional_mastery": { "type": "boolean" }
+        }
+      }
+    },
+    "strength_codes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^strength_[a-z0-9_]+$" }
+    },
+    "support_area_codes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^support_[a-z0-9_]+$" }
+    },
+    "approved_source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^(snapshot|evidence|coach_review)_[A-Za-z0-9_-]+$" }
+    },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "review_state": { "type": "string", "enum": ["draft", "human_reviewed", "shared"] },
+    "contains_raw_sensitive_data": { "const": false },
+    "authorizes_high_stakes_decisions": { "const": false }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-progress.schema.json",
+  "title": "GateProgress",
+  "description": "A backend-derived progress record for one learner and one gate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "learner_ref",
+    "gate_id",
+    "status",
+    "progress_percent",
+    "optional_mastery",
+    "evidence_refs",
+    "updated_at"
+  ],
+  "properties": {
+    "learner_ref": {
+      "type": "string",
+      "pattern": "^learner_[A-Za-z0-9_-]+$"
+    },
+    "gate_id": {
+      "$ref": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-id.schema.json"
+    },
+    "status": {
+      "$ref": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-status.schema.json"
+    },
+    "progress_percent": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "optional_mastery": {
+      "type": "boolean",
+      "description": "Separate from GateStatus and never a route prerequisite."
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^evidence_[A-Za-z0-9_-]+$"
+      },
+      "uniqueItems": true
+    },
+    "started_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "support_reason_code": {
+      "type": ["string", "null"],
+      "enum": [null, "coach_check_in", "evidence_missing", "safety_review", "technical_help"]
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

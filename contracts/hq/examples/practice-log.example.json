@@ -1,0 +1,12 @@
+{
+  "practice_log_id": "practice_example_DOJO_01",
+  "learner_ref": "learner_example_7FX2Q",
+  "gate_id": "holistic",
+  "practice_type": "wellbeing_routine",
+  "duration_minutes": 15,
+  "competency_refs": ["competency_example_SELF_REGULATION_01"],
+  "evidence_refs": ["evidence_example_DOJO_01"],
+  "occurred_at": "2026-08-25T15:35:00Z",
+  "coach_review_state": "reviewed",
+  "authorizes_completion": false
+}

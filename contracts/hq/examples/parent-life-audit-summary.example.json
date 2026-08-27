@@ -1,0 +1,31 @@
+{
+  "summary_id": "parent_summary_example_WEEK_01",
+  "learner_ref": "learner_example_7FX2Q",
+  "parent_guardian_ref": "guardian_example_APPROVED_01",
+  "period_start": "2026-08-18",
+  "period_end": "2026-08-24",
+  "gate_overview": [
+    {
+      "gate_id": "study_hall",
+      "status": "complete",
+      "optional_mastery": true
+    },
+    {
+      "gate_id": "holistic",
+      "status": "complete",
+      "optional_mastery": false
+    },
+    {
+      "gate_id": "business",
+      "status": "pending_verification",
+      "optional_mastery": false
+    }
+  ],
+  "strength_codes": ["strength_consistent_practice", "strength_team_communication"],
+  "support_area_codes": ["support_evidence_review"],
+  "approved_source_refs": ["snapshot_example_DAILY_01", "coach_review_example_WEEK_01"],
+  "generated_at": "2026-08-25T20:00:00Z",
+  "review_state": "human_reviewed",
+  "contains_raw_sensitive_data": false,
+  "authorizes_high_stakes_decisions": false
+}

@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.neogents.ai/sfs-os/hq/v1/curriculum-change-proposal.schema.json",
+  "title": "CurriculumChangeProposal",
+  "description": "An auditable curriculum proposal that AI may draft but only humans may approve and publish.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proposal_id",
+    "detected_gap",
+    "supporting_sources",
+    "affected_band",
+    "recommendation",
+    "risk",
+    "approval_state",
+    "manual_human_approval",
+    "reviewer",
+    "drafted_by",
+    "audit_timestamps",
+    "publication"
+  ],
+  "properties": {
+    "proposal_id": { "type": "string", "pattern": "^curriculum_proposal_[A-Za-z0-9_-]+$" },
+    "detected_gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "detected_at", "detection_method"],
+      "properties": {
+        "statement": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "detected_at": { "type": "string", "format": "date-time" },
+        "detection_method": { "type": "string", "enum": ["human_review", "ai_assisted_review", "learner_feedback", "coach_feedback", "audit"] }
+      }
+    },
+    "supporting_sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_ref", "title", "uri", "accessed_at"],
+        "properties": {
+          "source_ref": { "type": "string", "pattern": "^source_[A-Za-z0-9_-]+$" },
+          "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+          "uri": { "type": "string", "format": "uri" },
+          "accessed_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "affected_band": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["age_bands", "competency_band_refs"],
+      "properties": {
+        "age_bands": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["7-9", "10-12", "13-15", "16-17"] }
+        },
+        "competency_band_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^competency_band_[A-Za-z0-9_-]+$" }
+        }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "affected_gate_ids", "streaming_tech_wings"],
+      "properties": {
+        "statement": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "affected_gate_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-id.schema.json" }
+        },
+        "streaming_tech_wings": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "streaming_fundamentals",
+              "content_creation",
+              "live_production",
+              "safe_irl_streaming",
+              "creator_operations",
+              "technology_foundations",
+              "networks_and_cloud",
+              "cyber_defense",
+              "ai_production"
+            ]
+          }
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "description", "safeguards"],
+      "properties": {
+        "level": { "type": "string", "enum": ["low", "moderate", "high"] },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "safeguards": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+        }
+      }
+    },
+    "approval_state": { "type": "string", "enum": ["draft", "under_review", "approved", "rejected"] },
+    "manual_human_approval": { "type": "boolean" },
+    "reviewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actor_type", "reviewer_ref"],
+      "properties": {
+        "actor_type": { "const": "human" },
+        "reviewer_ref": { "type": "string", "pattern": "^reviewer_[A-Za-z0-9_-]+$" }
+      }
+    },
+    "drafted_by": { "type": "string", "enum": ["human", "ai"] },
+    "audit_timestamps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created_at", "updated_at", "reviewed_at"],
+      "properties": {
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "reviewed_at": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "human_publisher_ref", "published_at"],
+      "properties": {
+        "status": { "type": "string", "enum": ["not_published", "published"] },
+        "human_publisher_ref": {
+          "type": ["string", "null"],
+          "pattern": "^publisher_[A-Za-z0-9_-]+$"
+        },
+        "published_at": { "type": ["string", "null"], "format": "date-time" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "approval_state": { "const": "approved" } }, "required": ["approval_state"] },
+      "then": {
+        "properties": {
+          "manual_human_approval": { "const": true },
+          "audit_timestamps": { "properties": { "reviewed_at": { "type": "string" } } }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "approval_state": { "enum": ["draft", "under_review", "rejected"] }
+        },
+        "required": ["approval_state"]
+      },
+      "then": {
+        "properties": {
+          "manual_human_approval": { "const": false }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "approval_state": { "enum": ["draft", "under_review"] }
+        },
+        "required": ["approval_state"]
+      },
+      "then": {
+        "properties": {
+          "audit_timestamps": {
+            "properties": {
+              "reviewed_at": { "type": "null" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "approval_state": { "const": "rejected" }
+        },
+        "required": ["approval_state"]
+      },
+      "then": {
+        "properties": {
+          "audit_timestamps": {
+            "properties": {
+              "reviewed_at": { "type": "string" }
+            }
+          },
+          "publication": {
+            "properties": {
+              "status": { "const": "not_published" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "publication": {
+            "properties": {
+              "status": { "const": "not_published" }
+            },
+            "required": ["status"]
+          }
+        },
+        "required": ["publication"]
+      },
+      "then": {
+        "properties": {
+          "publication": {
+            "properties": {
+              "human_publisher_ref": { "type": "null" },
+              "published_at": { "type": "null" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "publication": { "properties": { "status": { "const": "published" } }, "required": ["status"] } }, "required": ["publication"] },
+      "then": {
+        "properties": {
+          "approval_state": { "const": "approved" },
+          "manual_human_approval": { "const": true },
+          "publication": {
+            "properties": {
+              "human_publisher_ref": { "type": "string" },
+              "published_at": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

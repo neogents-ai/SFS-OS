@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.neogents.ai/sfs-os/hq/v1/tactical-encounter-result.schema.json",
+  "title": "TacticalEncounterResult",
+  "description": "A non-authoritative Esports Arena result used for teamwork and Bushido EQ review.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "encounter_id",
+    "learner_ref",
+    "gate_id",
+    "result",
+    "teamwork_observations",
+    "bushido_eq_competencies",
+    "evidence_refs",
+    "coach_review_state",
+    "occurred_at",
+    "authorizes_progression"
+  ],
+  "properties": {
+    "encounter_id": { "type": "string", "pattern": "^encounter_[A-Za-z0-9_-]+$" },
+    "learner_ref": { "type": "string", "pattern": "^learner_[A-Za-z0-9_-]+$" },
+    "gate_id": { "const": "esports" },
+    "result": { "type": "string", "enum": ["completed", "deescalated", "support_requested"] },
+    "teamwork_observations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "enum": ["clear_communication", "shared_strategy", "respectful_competition", "peer_support", "safe_pause"] }
+    },
+    "bushido_eq_competencies": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "enum": ["self_awareness", "self_regulation", "empathy", "accountability", "community_care"] }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^evidence_[A-Za-z0-9_-]+$" }
+    },
+    "coach_review_state": { "type": "string", "enum": ["pending", "reviewed", "support_requested"] },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "authorizes_progression": { "const": false }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-id.schema.json",
+  "title": "GateId",
+  "description": "The six and only six canonical daily COMP gates, in authoritative route order.",
+  "type": "string",
+  "enum": [
+    "study_hall",
+    "holistic",
+    "business",
+    "streaming_tech",
+    "esports",
+    "reflection"
+  ],
+  "examples": [
+    "study_hall",
+    "holistic",
+    "business",
+    "streaming_tech",
+    "esports",
+    "reflection"
+  ]
+}

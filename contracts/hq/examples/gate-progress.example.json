@@ -1,0 +1,12 @@
+{
+  "learner_ref": "learner_example_7FX2Q",
+  "gate_id": "streaming_tech",
+  "status": "in_progress",
+  "progress_percent": 45,
+  "optional_mastery": false,
+  "evidence_refs": ["evidence_example_CREATOR_REHEARSAL_01"],
+  "started_at": "2026-08-25T17:15:00Z",
+  "completed_at": null,
+  "support_reason_code": null,
+  "updated_at": "2026-08-25T17:45:00Z"
+}

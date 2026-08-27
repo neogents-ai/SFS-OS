@@ -14,6 +14,31 @@
 
 ---
 
+## Canonical COMP HQ Direction (Planned)
+
+> **Status:** The canonical SoulFood Sushi HQ described here is approved product direction for learners ages **7–17**. This repository update supplies documentation and contracts only. It does **not** implement Godot scenes, backend enforcement, Moodle services, authentication, or production infrastructure.
+
+SoulFood Sushi is planned as a **Windows-first Godot game** organized around the COMP six-gate daily route:
+
+1. Study Hall
+2. Holistic Dojo
+3. Ownership & Business Lab
+4. Streaming/Tech Studio
+5. Esports Arena
+6. Reflection Garden
+
+The Python SFS backend is the only authority that may open gates or award XP, rank, and eligibility. Moodle owns formal learning activities and evidence records. Godot is the only authoritative HQ client and displays backend-derived state. Notion is the human-approved curriculum and audit workspace.
+
+Streaming/Tech is creator-production first: technology, networking, cloud, cyber-defense, and AI skills are learned inside creator missions rather than added as extra daily gates. Bushido EQ is likewise a curriculum vertical woven through the route, not a seventh gate.
+
+- Canonical behavior: [`docs/HQ_BEHAVIOR_COMP.md`](docs/HQ_BEHAVIOR_COMP.md)
+- Versioned schemas and example payloads: [`contracts/hq/`](contracts/hq/)
+- Delivery status: [`ROADMAP.md`](ROADMAP.md)
+
+The existing Python Life Audit OS material below is preserved as useful repository history and adjacent operating-system context; it must not be read as evidence that the planned Godot HQ runtime is built.
+
+---
+
 ## The Problem
 
 Black families in America are losing on average **$295/month** on average to financial leaks they can't see — overdraft fees, unused subscriptions, underpriced labor, missed tax deductions. The tools that would catch these leaks were built for people with accountants.

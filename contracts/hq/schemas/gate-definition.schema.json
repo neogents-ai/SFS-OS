@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-definition.schema.json",
+  "title": "GateDefinition",
+  "description": "A planned canonical gate definition with fixed route position and conceptual district branch.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "gate_id",
+    "display_name",
+    "sequence_position",
+    "district_branch",
+    "purpose",
+    "completion_criteria",
+    "implementation_status"
+  ],
+  "properties": {
+    "gate_id": {
+      "$ref": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-id.schema.json"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "sequence_position": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "district_branch": {
+      "type": "string",
+      "enum": [
+        "game/district-archive",
+        "game/district-garden",
+        "game/district-ledger",
+        "game/district-stack",
+        "game/district-coliseum"
+      ]
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "completion_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+      }
+    },
+    "implementation_status": {
+      "const": "planned"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "gate_id": { "const": "study_hall" },
+        "display_name": { "const": "Study Hall" },
+        "sequence_position": { "const": 1 },
+        "district_branch": { "const": "game/district-archive" }
+      }
+    },
+    {
+      "properties": {
+        "gate_id": { "const": "holistic" },
+        "display_name": { "const": "Holistic Dojo" },
+        "sequence_position": { "const": 2 },
+        "district_branch": { "const": "game/district-garden" }
+      }
+    },
+    {
+      "properties": {
+        "gate_id": { "const": "business" },
+        "display_name": { "const": "Ownership & Business Lab" },
+        "sequence_position": { "const": 3 },
+        "district_branch": { "const": "game/district-ledger" }
+      }
+    },
+    {
+      "properties": {
+        "gate_id": { "const": "streaming_tech" },
+        "display_name": { "const": "Streaming/Tech Studio" },
+        "sequence_position": { "const": 4 },
+        "district_branch": { "const": "game/district-stack" }
+      }
+    },
+    {
+      "properties": {
+        "gate_id": { "const": "esports" },
+        "display_name": { "const": "Esports Arena" },
+        "sequence_position": { "const": 5 },
+        "district_branch": { "const": "game/district-coliseum" }
+      }
+    },
+    {
+      "properties": {
+        "gate_id": { "const": "reflection" },
+        "display_name": { "const": "Reflection Garden" },
+        "sequence_position": { "const": 6 },
+        "district_branch": { "const": "game/district-garden" }
+      }
+    }
+  ]
+}

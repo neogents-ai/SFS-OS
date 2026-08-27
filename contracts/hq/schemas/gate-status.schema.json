@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.neogents.ai/sfs-os/hq/v1/gate-status.schema.json",
+  "title": "GateStatus",
+  "description": "Backend-derived gate state. Optional mastery is deliberately not a status.",
+  "type": "string",
+  "enum": [
+    "locked",
+    "available",
+    "in_progress",
+    "pending_verification",
+    "complete",
+    "support_needed"
+  ],
+  "examples": [
+    "locked",
+    "available",
+    "in_progress",
+    "pending_verification",
+    "complete",
+    "support_needed"
+  ]
+}

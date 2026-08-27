@@ -1,0 +1,12 @@
+{
+  "gate_id": "streaming_tech",
+  "display_name": "Streaming/Tech Studio",
+  "sequence_position": 4,
+  "district_branch": "game/district-stack",
+  "purpose": "Build technology competency through safe, reviewed creator-production missions.",
+  "completion_criteria": [
+    "Submit the assigned creator artifact.",
+    "Receive required evidence verification before backend authorization."
+  ],
+  "implementation_status": "planned"
+}
