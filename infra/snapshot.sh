@@ -4,8 +4,8 @@
 # Usage: bash infra/snapshot.sh
 # Output: infra/snapshots/YYYY-MM-DD.md (and symlinks infra/current.md)
 #
-# Run remotely from Mac:
-#   ssh -i ~/neo-rsa ubuntu@167.234.209.88 "cd ~/sfs-os && bash infra/snapshot.sh"
+# Run remotely:
+#   ssh -i <key> <user>@<host> "cd ~/sfs-os && bash infra/snapshot.sh"
 
 set -e
 
